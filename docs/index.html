@@ -732,6 +732,7 @@ function specText() {
   if (c.kinds.length) a.push(c.kinds.map(function (x) { return KIND_NAMES[x]; }).join('・'));
   var ok = okuMax();
   if (ok < 10) a.push(ok ? '奥の院は ' + OKU[ok].name + 'まで' : '奥の院は お休み');
+  if (ok > 0 && okuFree()) a.push('奥の院は だれでも入れる');
   if (!a.length) return '';
   return (c.mode === 'only' ? '先生の指定：' : '先生のおすすめ：') + a.join(' ／ ');
 }
@@ -1045,7 +1046,7 @@ function openMenu() {
   cards.sort(function (a, b) { return (recOf('kinds', b[0]) ? 1 : 0) - (recOf('kinds', a[0]) ? 1 : 0); });
   cards.forEach(function (c) { h += c[1]; });
   if (okuMax() > 0 && (canOku() || P.belt >= 7)) {
-    if (canOku()) h += '<button class="m-card c-oku" onclick="sKa();openOku()"><div class="t">奥の院</div><div class="d">九九名人の上。初段から十段へ' + (okuProf().dan ? '<br>いま ' + okuRank() : '') + '</div><img class="ic" src="' + img(OKU_BOSS[OKU[Math.min(okuProf().dan + 1, 10)].boss].img) + '" alt=""></button>';
+    if (canOku()) h += '<button class="m-card c-oku" onclick="sKa();openOku()"><div class="t">奥の院</div><div class="d">' + (isMeijin() || !okuFree() ? '九九名人の上。' : '九九の上の段。') + '初段から十段へ' + (okuProf().dan ? '<br>いま ' + okuRank() : '') + '</div><img class="ic" src="' + img(OKU_BOSS[OKU[Math.min(okuProf().dan + 1, 10)].boss].img) + '" alt=""></button>';
     else h += '<button class="m-card c-oku shut" onclick="toast(\'九九名人になると ひらく、名人の上の段じゃ\', 2400)"><div class="t">🔒 奥の院</div><div class="d">九九名人になると ひらく</div></button>';
   }
   h += mCard('c-table', "openKuku()", '九九表', '正解した式が光る。全部金色をめざそう', '<span class="ic">🀄</span>');
@@ -1973,7 +1974,9 @@ function okuMax() {
   if (v === undefined || v === null || isNaN(Number(v))) return 10;
   return Math.max(0, Math.min(10, Math.floor(Number(v))));
 }
-function canOku() { return (isMeijin() || S.test) && okuMax() > 0; }
+/* 先生が「名人でなくても入れる」にしたクラス（6年生などが すぐ上の段から始める） */
+function okuFree() { return !!(S.cls && S.cls.okuFree); }
+function canOku() { return (isMeijin() || S.test || okuFree()) && okuMax() > 0; }
 function okuOpenTo() { return Math.min(okuProf().dan + 1, 10, okuMax()); }
 function okuBelt(dan) {
   if (dan >= 9) return { n: '金帯', c: 'linear-gradient(180deg, #ffe680, #e8b923 55%, #a87400)' };
@@ -2586,7 +2589,7 @@ function startCreate() {
         onOk: function (v2, retry2, done2) {
           if (v1 !== v2) { retry2('1回目とちがいます。もう一度どうぞ'); return; }
           done2();
-          S.teacher = { code: null, pass: v1, settings: { name: '', mode: 'only', dans: [], courses: [], kinds: [], oku: 10 } };
+          S.teacher = { code: null, pass: v1, settings: { name: '', mode: 'only', dans: [], courses: [], kinds: [], oku: 10, okuFree: false } };
           paintSettings(true);
         }
       });
@@ -2642,6 +2645,7 @@ function paintSettings(isNew) {
   h += '<option value="10"' + (ov >= 10 ? ' selected' : '') + '>開く（十段まで）</option>';
   for (var od = 9; od >= 1; od--) h += '<option value="' + od + '"' + (ov === od ? ' selected' : '') + '>' + OKU[od].name + 'まで（' + OKU[od].t + '）</option>';
   h += '<option value="0"' + (ov === 0 ? ' selected' : '') + '>閉じる（子どもの画面に出さない）</option></select>';
+  h += '<label class="t-opt" style="margin-top:8px"><input type="checkbox" id="tOkuFree"' + (s.okuFree ? ' checked' : '') + '>九九名人でなくても入れる（高学年向け。初段から順に進みます）</label>';
   h += '<div class="t-note">初段＝九九の速さ／二段＝逆九九／三・四段＝10〜19の段／五段＝2けた×1けた／六段＝あまりのあるわり算／七〜九段＝2けた×2けた／十段＝全部。「指定だけ」「おすすめ」のどちらでも、ここで決めた段までになります。</div></div>';
   h += '<div class="row-btns">';
   if (isNew) h += '<button class="p-btn" onclick="saveSettings(true)">この指定で クラスコードを作る</button><button class="g-btn" onclick="logoutTeacher()">やめる</button>';
@@ -2659,7 +2663,7 @@ function paintSettings(isNew) {
   if (!isNew) paintStats(t.stats, t.misses, 'このクラス');
 }
 function readSettings() {
-  var s = { name: $('tName').value.trim().slice(0, 30), mode: 'only', dans: [], courses: [], kinds: [], oku: $('tOku') ? Number($('tOku').value) : 10 };
+  var s = { name: $('tName').value.trim().slice(0, 30), mode: 'only', dans: [], courses: [], kinds: [], oku: $('tOku') ? Number($('tOku').value) : 10, okuFree: !!($('tOkuFree') && $('tOkuFree').checked) };
   var m = document.querySelector('input[name=tMode]:checked');
   if (m) s.mode = m.value;
   var cs = $('teacherIn').querySelectorAll('input[type=checkbox][data-g]');
