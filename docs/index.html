@@ -486,6 +486,176 @@ button { font-family: inherit; cursor: pointer; border: none; color: inherit; }
   .oku-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
   .oku-c img { height: 60px; }
 }
+
+/* ---------- 奥の院の冒険（2026-12-04）：地図・お札・必殺技・相手の技・謎の扉・影 ---------- */
+.fuda { --fc: #c8102e; position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 54px; flex-shrink: 0; background: linear-gradient(180deg, #fffdf2, #f1dfb4); border: 3px solid var(--fc); border-radius: 5px; font-family: var(--brush); font-size: 28px; line-height: 1; color: #2b1a0e; box-shadow: 0 4px 0 rgba(0,0,0,.45); padding: 6px 0 0; vertical-align: middle; }
+.fuda::before { content: ''; position: absolute; top: 3px; left: 50%; width: 18px; height: 5px; margin-left: -9px; background: var(--fc); border-radius: 2px; }
+.fuda::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: 3px; height: 2px; background: var(--fc); opacity: .6; }
+.fuda.mini { width: 26px; height: 36px; font-size: 18px; border-width: 2px; box-shadow: 0 2px 0 rgba(0,0,0,.45); padding-top: 4px; }
+.fuda.mini::before { width: 10px; height: 3px; margin-left: -5px; top: 2px; }
+.fuda.big { width: 72px; height: 98px; font-size: 52px; border-width: 4px; margin: 0 6px; }
+.fuda.big::before { width: 30px; height: 8px; margin-left: -15px; top: 5px; }
+.fuda.pop { animation: fudaPop .6s cubic-bezier(.2,1.5,.4,1); }
+@keyframes fudaPop { from { transform: scale(.2) rotate(-25deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+button.fuda.use { cursor: pointer; }
+button.fuda.use:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.45); }
+.fuda-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; background: rgba(43,26,14,.88); color: #fff; border: 2px solid #ffd76a; border-radius: 12px; padding: 4px 12px; font-weight: 900; font-size: 16px; }
+.fl { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.fl-r { display: flex; align-items: center; gap: 12px; background: #fff8e6; border: 2px solid var(--paper-d); border-radius: 12px; padding: 8px 10px; }
+.fl-r.none { opacity: .45; }
+.fl-t { flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 800; line-height: 1.4; }
+.fl-t b { font-size: 17px; }
+.fl-c { font-size: 28px; font-weight: 900; white-space: nowrap; }
+.fl-c small { font-size: 14px; margin-left: 2px; }
+.fl-pm { display: flex; align-items: center; gap: 8px; }
+.fl-pm b { font-size: 26px; min-width: 1.2em; text-align: center; }
+.pm { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--wood); background: linear-gradient(180deg, #fff, #f2e3c2); font-size: 26px; font-weight: 900; box-shadow: 0 4px 0 var(--wood-d); }
+.pm:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--wood-d); }
+.bag-sum { text-align: center; font-weight: 900; font-size: 18px; }
+
+/* たたかいの帯：必殺ゲージと 持ってきた札 */
+.okubar { width: 100%; max-width: 620px; display: flex; align-items: center; gap: 10px; margin: 0 0 clamp(3px, .8vh, 8px); flex-shrink: 0; }
+.hissatsu { display: inline-flex; align-items: center; gap: 8px; background: rgba(43,26,14,.9); color: #ffe9b0; border: 3px solid #8a6a2a; border-radius: 14px; padding: clamp(3px, .8vh, 7px) 12px; font-weight: 900; font-size: clamp(15px, 2.6vh, 19px); white-space: nowrap; }
+.hissatsu.full { background: linear-gradient(180deg, #ff5a3c, #a3162e); color: #fff; border-color: #ffe17a; box-shadow: 0 0 0 3px rgba(255,220,90,.55), 0 0 22px rgba(255,160,40,.95); animation: hisGlow .7s infinite alternate; }
+@keyframes hisGlow { from { transform: scale(1); } to { transform: scale(1.06); } }
+.gauge { display: inline-flex; align-items: center; gap: 4px; }
+.gauge b { color: #ffe9b0; font-size: 14px; margin-right: 2px; }
+.gauge i { display: block; width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.22); border: 2px solid rgba(255,255,255,.7); }
+.gauge i.on { background: radial-gradient(circle at 35% 30%, #fff6c0, #ffb300 60%, #e06a00); border-color: #fff; box-shadow: 0 0 8px #ffb300; }
+.fbag { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.fbag .nobag { color: #fff; font-weight: 800; text-shadow: 1px 1px 0 #000; opacity: .85; }
+#play .fbag .fuda { width: clamp(34px, 5.4vh, 42px); height: clamp(40px, 6.6vh, 54px); font-size: clamp(20px, 3.6vh, 28px); }
+.shield { display: inline-block; font-family: var(--brush); font-size: .72em; background: #b8860b; color: #fff; border: 2px solid #fff; border-radius: 6px; padding: 0 5px; margin-left: 4px; vertical-align: middle; }
+.timer.frozen { background: #1d6fb8; color: #fff; box-shadow: 0 0 14px #7fd0ff; }
+.boss-zone img.kamae { animation: kamae .5s infinite alternate; }
+@keyframes kamae { from { filter: drop-shadow(0 0 4px #ff3d00) brightness(1); transform: scale(1); } to { filter: drop-shadow(0 0 18px #ffb300) brightness(1.25); transform: scale(1.06); } }
+.kamae-t { display: inline-block; margin-left: 6px; background: #c8102e; color: #fff; border: 2px solid #ffe17a; border-radius: 8px; padding: 0 8px; font-size: .85em; animation: pulse .6s infinite; }
+.qbox.thunder { border-color: #6a4bd0; box-shadow: 0 0 0 5px #efe6ff inset, 0 0 26px rgba(150,120,255,.95); }
+.qbox.thunder .qtime i { background: linear-gradient(90deg, #6a4bd0, #ffe14a); }
+.choice.bake { font-family: var(--brush); background: linear-gradient(180deg, #f3ecff, #d9c8f7); }
+.qtext .kakure { color: #8a6bb0; letter-spacing: .06em; }
+.key.blown { animation: blown .45s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes blown { from { transform: translate(60px, -40px) rotate(40deg) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.dmg.big { font-size: 64px; color: #fff; text-shadow: 4px 4px 0 #c8102e, 0 0 24px #ffb300; }
+
+/* 演出の帯 */
+#okuCut { position: fixed; inset: 0; z-index: 75; pointer-events: none; display: none; align-items: center; justify-content: center; overflow: hidden; }
+#okuCut.show { display: flex; }
+.cut-band { width: 110%; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 10px 24px; color: #fff; background: linear-gradient(90deg, rgba(10,4,24,0), rgba(46,20,74,.96) 18%, rgba(122,16,36,.96) 82%, rgba(10,4,24,0)); border-top: 4px solid #e8b923; border-bottom: 4px solid #e8b923; transform: rotate(-3deg); animation: cutIn 1.1s cubic-bezier(.2,.9,.3,1) both; }
+.cut-band.hissatsu { background: linear-gradient(90deg, rgba(10,4,24,0), rgba(200,16,46,.97) 18%, rgba(255,150,20,.97) 82%, rgba(10,4,24,0)); }
+.cut-band.fudacut { background: linear-gradient(90deg, rgba(10,4,24,0), rgba(20,70,110,.96) 18%, rgba(30,120,90,.96) 82%, rgba(10,4,24,0)); }
+.cut-band.thunder { background: linear-gradient(90deg, rgba(10,4,24,0), rgba(60,40,140,.97) 18%, rgba(255,225,74,.97) 82%, rgba(10,4,24,0)); }
+.cut-band img { height: clamp(80px, 20vh, 150px); filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
+.cut-b { font-family: var(--brush); font-size: clamp(34px, 7vw, 64px); line-height: 1.1; text-shadow: 4px 4px 0 #000, 0 0 20px #ffb300; white-space: nowrap; }
+.cut-s { font-weight: 900; font-size: clamp(15px, 2.8vw, 22px); text-shadow: 2px 2px 0 #000; margin-top: 2px; }
+@keyframes cutIn { 0% { transform: translateX(-100%) rotate(-3deg); opacity: 0; } 14% { transform: translateX(0) rotate(-3deg); opacity: 1; } 82% { transform: translateX(0) rotate(-3deg); opacity: 1; } 100% { transform: translateX(100%) rotate(-3deg); opacity: 0; } }
+
+/* 前の自分の影との競走（修行） */
+.race { width: 100%; max-width: 620px; display: flex; align-items: center; gap: 10px; margin: 0 0 clamp(3px, .8vh, 8px); flex-shrink: 0; background: rgba(43,26,14,.84); border: 2px solid #ffd76a; border-radius: 12px; padding: 3px 12px 5px; }
+.rc-t { color: #ffe9b0; font-weight: 900; font-size: clamp(13px, 2.2vh, 16px); text-shadow: 1px 1px 0 #000; white-space: nowrap; }
+.rc-road { position: relative; flex: 1 1 auto; height: clamp(30px, 5.4vh, 44px); margin: 0 26px 0 14px; border-bottom: 4px dashed rgba(255,255,255,.8); }
+.rc-road::after { content: '🏁'; position: absolute; right: -28px; bottom: -4px; font-size: 22px; }
+.rc-road img { position: absolute; bottom: 0; height: 100%; margin-left: -12px; transition: left .35s ease-out; }
+.rc-k { filter: brightness(0) invert(.72) sepia(1) hue-rotate(215deg) saturate(3) drop-shadow(0 0 4px #b9a3ff); opacity: .8; }
+.rc-m { filter: drop-shadow(0 2px 2px rgba(0,0,0,.6)); }
+
+/* 昇段の道（地図） */
+#okuMap .veil, #okuDoor .veil { background: linear-gradient(180deg, rgba(20,8,40,.35), rgba(20,8,40,.7)); }
+.map-st { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; background: rgba(43,26,14,.86); border: 2px solid #ffd76a; border-radius: 14px; padding: clamp(3px, 1vh, 8px) 16px; color: #fff; font-weight: 900; font-size: 18px; margin-bottom: clamp(2px, 1vh, 10px); }
+.map-st .gauge b { font-size: 18px; }
+.map-st .gauge i { width: 18px; height: 18px; }
+.map-st .hearts { font-size: 28px; }
+.map-st .bag { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; }
+.map-road { --ic: clamp(52px, min(15vw, 14vh), 124px); display: flex; align-items: flex-end; justify-content: center; padding: clamp(34px, 8vh, 76px) 4px 4px; }
+.map-ln { flex: 1 1 20px; max-width: 130px; height: 0; border-top: 7px dotted rgba(255,255,255,.6); margin-bottom: calc(var(--ic) / 2 + 28px); }
+.map-ln.done { border-top-color: #ffd84a; }
+.map-nd { position: relative; display: flex; flex-direction: column; align-items: center; width: calc(var(--ic) + 16px); flex-shrink: 0; }
+.map-ic { width: var(--ic); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff8e0, #e9cf95); border: 4px solid #fff; box-shadow: 0 6px 0 rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.map-ic img { width: 86%; height: 86%; object-fit: contain; }
+.map-ic b { font-family: var(--brush); font-size: clamp(30px, 7vw, 46px); color: #7a4bb0; }
+.map-nd.boss .map-ic { border-color: #ffe17a; background: radial-gradient(circle at 35% 30%, #ffe9c0, #d06a6a); box-shadow: 0 0 18px rgba(255,200,60,.9), 0 6px 0 rgba(0,0,0,.45); }
+.map-nd.done .map-ic { filter: grayscale(.7) brightness(.75); border-color: #ffd84a; }
+.map-nd.done::after { content: '済'; position: absolute; top: -6px; right: 4px; font-family: var(--brush); background: #c8102e; color: #fff; border: 2px solid #fff; border-radius: 50%; width: 28px; height: 28px; line-height: 24px; text-align: center; font-size: 16px; transform: rotate(10deg); }
+.map-nd.cur .map-ic { box-shadow: 0 0 0 5px #ffd84a, 0 0 24px rgba(255,200,40,.95), 0 6px 0 rgba(0,0,0,.45); }
+.map-me { position: absolute; bottom: calc(100% - 22px); left: 50%; height: clamp(42px, 9vh, 84px); transform: translateX(-50%); filter: drop-shadow(0 4px 4px rgba(0,0,0,.6)); animation: meHop .7s ease-in-out infinite alternate; z-index: 2; }
+@keyframes meHop { from { margin-bottom: 0; } to { margin-bottom: 8px; } }
+.map-nm { color: #fff; font-weight: 900; font-size: clamp(14px, 2.8vw, 20px); line-height: 24px; text-shadow: 2px 2px 0 #000; margin-top: 4px; white-space: nowrap; }
+.map-panel { background: linear-gradient(135deg, rgba(46,20,74,.95), rgba(122,16,36,.95)); border: 3px solid #e8b923; border-radius: 22px; padding: clamp(8px, 1.8vh, 14px) 16px; color: #fff; box-shadow: 0 0 22px rgba(255,200,60,.5), 0 8px 0 rgba(0,0,0,.4); margin-top: clamp(2px, 1vh, 8px); }
+.map-panel .row-btns { margin-top: clamp(6px, 1.4vh, 12px); }
+.map-q { font-family: var(--brush); font-size: clamp(24px, 4.4vw, 34px); text-align: center; text-shadow: 2px 2px 0 #000; margin-bottom: 10px; }
+.map-vs, .map-note { display: flex; align-items: center; gap: 16px; }
+.map-vs img, .note-pic { width: clamp(72px, min(19vw, 22vh), 190px); max-height: min(210px, 26vh); object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); animation: okuFloat 3.2s ease-in-out infinite; }
+.mv-n, .note-t { font-family: var(--brush); font-size: clamp(24px, 4.4vw, 36px); line-height: 1.2; text-shadow: 2px 2px 0 #000, 0 0 14px rgba(255,200,60,.7); }
+.mv-s { font-weight: 900; font-size: clamp(16px, 2.8vw, 22px); color: #ffe9b0; margin: 4px 0; }
+.mv-d { font-weight: 800; font-size: clamp(15px, 2.6vw, 20px); line-height: 1.5; }
+.got-f { margin: 8px 0 4px; }
+.got-n { font-weight: 900; font-size: clamp(16px, 2.8vw, 20px); line-height: 1.5; }
+.got-n small { display: block; font-size: .8em; opacity: .9; }
+.fork { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fork-c { background: linear-gradient(180deg, #fffdf2, #f1dfb4); border: 4px solid var(--wood); border-radius: 18px; padding: 10px 8px; box-shadow: 0 6px 0 var(--wood-d); color: #2b1a0e; font-weight: 900; text-align: center; }
+.fork-c:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--wood-d); }
+.fork-c img { height: clamp(64px, 15vh, 130px); max-width: 90%; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(0,0,0,.35)); }
+.fk-n { font-family: var(--brush); font-size: clamp(22px, 4vw, 30px); line-height: 1.2; }
+.fk-d { font-size: clamp(14px, 2.4vw, 18px); line-height: 1.4; margin-top: 2px; }
+.r-fuda { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.r-fuda small { flex-basis: 100%; font-size: .8em; opacity: .85; }
+
+/* 謎の扉 */
+.door-box { display: flex; align-items: center; gap: 16px; }
+.door-pic { width: clamp(120px, 24vw, 240px); flex-shrink: 0; filter: drop-shadow(0 8px 12px rgba(0,0,0,.7)); animation: okuFloat 3.2s ease-in-out infinite; }
+.door-pic.open { animation: doorOpen 1s forwards; }
+@keyframes doorOpen { 0% { filter: brightness(1) drop-shadow(0 0 0 #fff); } 100% { filter: brightness(2.4) drop-shadow(0 0 40px #fff6c0); transform: scale(1.08); } }
+.door-q { flex: 1 1 auto; min-width: 0; background: var(--paper); border: 5px solid var(--wood); border-radius: 22px; box-shadow: 0 0 0 5px var(--paper-d) inset, 0 12px 26px rgba(0,0,0,.45); padding: 12px 16px; text-align: center; }
+.door-q.shake { animation: shake .4s; }
+.dq-note { font-size: clamp(14px, 2.2vw, 17px); font-weight: 800; color: #6b4a2a; margin-bottom: 4px; }
+.dq-l { font-size: clamp(20px, 3.6vw, 28px); font-weight: 900; line-height: 1.5; }
+.dq-l b { color: var(--red); font-size: 1.25em; }
+.dq-cd { display: inline-block; background: #fff; border: 3px solid var(--wood); border-radius: 8px; padding: 0 10px; margin: 0 3px; font-size: 1.2em; box-shadow: 0 3px 0 var(--wood-d); }
+.dq-grid { display: inline-grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+.dq-grid span { min-width: 2.6em; padding: 6px 8px; background: #fff; border: 3px solid var(--wood); border-radius: 10px; font-size: clamp(22px, 4vw, 30px); font-weight: 900; }
+.dq-grid span.q { background: #fff3c4; color: var(--red); border-style: dashed; border-color: var(--red); }
+.dq-tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; max-width: 460px; margin: 10px auto 4px; }
+.dq-t { background: linear-gradient(180deg, #fff, #f2e3c2); border: 3px solid var(--wood); border-radius: 14px; font-size: clamp(22px, 4vw, 30px); font-weight: 900; padding: 8px 0; box-shadow: 0 5px 0 var(--wood-d); }
+.dq-t.on { background: linear-gradient(180deg, #ffe680, #e8b923); transform: translateY(3px); box-shadow: 0 2px 0 var(--wood-d); }
+.dq-in { display: inline-block; min-width: 3.2em; border: 4px dashed var(--red); border-radius: 12px; color: var(--red); font-size: clamp(30px, 6vw, 46px); font-weight: 900; line-height: 1.2; padding: 0 .3em; margin: 6px 0; }
+.dq-pad { max-width: 340px; margin: 6px auto 0; }
+.dq-pad .key { aspect-ratio: auto; padding: clamp(4px, 1.5vh, 12px) 0; font-size: clamp(20px, 3.6vh, 26px); }
+.dq-hint { min-height: 2.8em; font-weight: 800; font-size: clamp(16px, 2.6vw, 20px); line-height: 1.5; margin-top: 8px; color: #6b4a2a; }
+.dq-hint b { color: #7a4bb0; }
+.dq-ok { color: #2e9e5b !important; font-size: 1.3em; }
+@media (max-width: 560px) {
+  .door-box { flex-direction: column; text-align: center; }
+  .map-vs, .map-note { gap: 10px; }
+  .map-vs img, .note-pic { width: 76px; }
+  #okuMap .plaque, #okuDoor .plaque { font-size: 22px; padding: 6px 12px; }
+  .map-st { font-size: 15px; padding: 4px 10px; gap: 4px 10px; }
+  .map-st .hearts { font-size: 22px; }
+  .map-st .gauge b { font-size: 15px; }
+  .map-st .gauge i { width: 14px; height: 14px; }
+  .door-q { padding: 8px 10px; }
+  .fork { grid-template-columns: 1fr; gap: 8px; }
+  .fork-c { display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 10px; }
+  .fork-c img { height: 56px; width: 64px; flex-shrink: 0; }
+  .door-pic { display: none; }
+  .dq-note { font-size: 12px; margin-bottom: 0; }
+  .dq-l { font-size: 18px; line-height: 1.35; }
+  .dq-in { font-size: 26px; margin: 2px 0; }
+  .dq-pad { gap: 6px; }
+  .dq-pad .key { padding: 3px 0; font-size: 22px; }
+  .dq-hint { min-height: 1.5em; margin-top: 4px; font-size: 15px; }
+  .hissatsu { padding: 3px 8px; }
+  .gauge i { width: 11px; height: 11px; }
+  .fuda-btn { font-size: 14px; padding: 4px 8px; }
+}
+@media (max-height: 700px) and (min-width: 561px) {
+  .map-road { padding-top: clamp(30px, 7vh, 48px); }
+  .door-pic { width: clamp(100px, 18vw, 170px); }
+  #okuMap .head, #okuDoor .head { margin-bottom: 6px; }
+  .fork-c img { height: clamp(48px, 12vh, 110px); }
+  .dq-l { font-size: clamp(18px, 3.6vh, 26px); line-height: 1.35; }
+  .dq-in { font-size: clamp(24px, 5vh, 40px); margin: 2px 0; }
+  .dq-hint { min-height: 1.6em; margin-top: 4px; }
+}
 </style>
 </head>
 <body>
@@ -533,6 +703,14 @@ button { font-family: inherit; cursor: pointer; border: none; color: inherit; }
         <div class="hearts" id="pHearts"></div>
       </div>
     </div>
+    <div class="okubar" id="pOkuBar" style="display:none">
+      <button class="hissatsu" id="pHis" onclick="okuHissatsu()"><b id="pHisT">必殺</b><span class="gauge" id="pHisP"></span></button>
+      <div class="fbag" id="pBag"></div>
+    </div>
+    <div class="race" id="pRace" style="display:none">
+      <span class="rc-t" id="rcT"></span>
+      <div class="rc-road"><img class="rc-k" id="rcK" alt=""><img class="rc-m" id="rcM" alt=""></div>
+    </div>
     <div class="qbox" id="pQbox">
       <div class="qlabel" id="pLabel"></div>
       <div class="qtext" id="pQ"></div>
@@ -559,7 +737,10 @@ button { font-family: inherit; cursor: pointer; border: none; color: inherit; }
 <div id="shelf" class="screen"><div class="veil"></div><div class="wrap" id="shelfIn"></div></div>
 
 <div id="oku" class="screen"><div class="veil"></div><div class="wrap" id="okuIn"></div></div>
+<div id="okuMap" class="screen"><div class="veil"></div><div class="wrap" id="okuMapIn"></div></div>
+<div id="okuDoor" class="screen"><div class="veil"></div><div class="wrap" id="okuDoorIn"></div></div>
 <div id="okuVs"></div>
+<div id="okuCut"></div>
 
 <div id="beltUp">
   <div class="rays"></div>
@@ -632,7 +813,7 @@ window.__WEB__ = true;
 
 var HAS_SERVER = (typeof google !== 'undefined' && google.script && google.script.run) ? true : false;
 var IMG = {};
-var IMG_CACHE_KEY = 'kuku_img_881b196c9f';
+var IMG_CACHE_KEY = 'kuku_img_860d8939b6';
 var PROF_KEY = 'kuku_dojo_prof_v1';
 var PROF_KEY_TEST = 'kuku_dojo_prof_test';
 
@@ -677,7 +858,7 @@ var KUMITE_SEC = 60;
 /* ---------- 端末の記録 ---------- */
 var P = null;
 function blankProf() {
-  return { scrolls: {}, best: {}, kumite: {}, bosses: {}, nigate: {}, cells: {}, belt: 0, plays: 0, oku: { dan: 0, men: {}, best: {}, win: {} } };
+  return { scrolls: {}, best: {}, kumite: {}, bosses: {}, nigate: {}, cells: {}, belt: 0, plays: 0, oku: { dan: 0, men: {}, best: {}, win: {}, fuda: {}, ghost: {} } };
 }
 function loadProf() {
   var p = null;
@@ -1220,6 +1401,8 @@ function stopAll() {
   if (G) G.over = true;
   clearInterval(okuTick); okuTick = null;
   if (O) { O.over = true; O = null; }
+  R = null;
+  var cut = $('okuCut'); if (cut) cut.className = '';
   var vs = $('okuVs'); if (vs) { vs.classList.remove('show'); vs.onclick = null; }
 }
 function newGame(kind, qs) {
@@ -1295,6 +1478,9 @@ function beginPlay() {
   $('pKeypad').style.display = 'none';
   $('pChoices').style.display = '';
   $('pQtime').style.display = 'none';
+  $('pOkuBar').style.display = 'none';
+  $('pRace').style.display = 'none';
+  $('pQbox').classList.remove('thunder');
   $('pQ').classList.remove('long');
   paintTimer(); paintProg();
   countdown(function () {
@@ -1830,7 +2016,10 @@ function fkMake() {
   }
   /* 奥の院：段位（4つの印）＋つぎの段の免状（1つ）。まだ のぼっていなければ足さない＝前と同じ数字 */
   var od = okuProf().dan, om = od < 10 && P.oku.men[od + 1] ? 1 : 0;
-  if (od || om) { bits.push(od % 2, Math.floor(od / 2) % 2, Math.floor(od / 4) % 2, Math.floor(od / 8) % 2, om); }
+  /* お札：6しゅるい×3つの印（0〜7まい）。1まいも無ければ足さない */
+  var ft = fudaTotal();
+  if (od || om || ft) { bits.push(od % 2, Math.floor(od / 2) % 2, Math.floor(od / 4) % 2, Math.floor(od / 8) % 2, om); }
+  if (ft) FUDA.forEach(function (f) { var c = fudaCount(f.id); bits.push(c % 2, Math.floor(c / 2) % 2, Math.floor(c / 4) % 2); });
   var out = fkMix(fkBitsToDec(bits));
   var m = fkSum(out);
   out.push(Math.floor(m / 100), Math.floor(m / 10) % 10, m % 10);
@@ -1850,7 +2039,7 @@ function fkRead(code) {
   if (!/^[0-9]+$/.test(code)) return null;
   var d = code.split('').map(Number);
   if (d.length === 16) return fkReadOld(d);
-  if (d.length < 23 || d.length > 45) return null;
+  if (d.length < 23 || d.length > 52) return null;
   var body = d.slice(0, d.length - 3);
   if (fkSum(body) !== d[d.length - 3] * 100 + d[d.length - 2] * 10 + d[d.length - 1]) return null;
   var raw = fkUnmix(body);
@@ -1867,10 +2056,11 @@ function fkRead(code) {
     else if (f === 0) { for (var k2 = 1; k2 <= 9; k2++) if (rd() === 1) r.gold.push(row + 'x' + k2); }
   }
   if (p < bits.length) {
-    if (bits.length - p !== 5) return null;
+    if (bits.length - p !== 5 && bits.length - p !== 5 + FUDA.length * 3) return null;
     var od = rd() + rd() * 2 + rd() * 4 + rd() * 8, om = rd();
     if (od > 10) return null;
     r.oku = od; r.okuMen = om;
+    if (p < bits.length) { r.fuda = {}; FUDA.forEach(function (f) { r.fuda[f.id] = rd() + rd() * 2 + rd() * 4; }); }
   }
   if (p !== bits.length) return null;
   return r;
@@ -1878,7 +2068,7 @@ function fkRead(code) {
 function openFukkatsu() {
   var code = fkMake();
   var h = '<h3>ふっかつの数字</h3>';
-  h += '<div class="t-note" style="text-align:center">ほかの端末で この数字を入れると、帯・巻物・たおした師範・九九表の金・奥の院の段が もどるぞ。<br>ノートに書いておくのじゃ。</div>';
+  h += '<div class="t-note" style="text-align:center">ほかの端末で この数字を入れると、帯・巻物・たおした師範・九九表の金・奥の院の段と お札が もどるぞ。<br>ノートに書いておくのじゃ。</div>';
   h += '<div class="fk-code" id="fkCode">';
   for (var g = 0; g < code.length; g += 4) h += '<span>' + code.slice(g, g + 4) + '</span>';
   h += '</div>';
@@ -1894,7 +2084,7 @@ function askFukkatsu() {
   numDialog({
     title: 'ふっかつの数字を入れる',
     sub: 'ノートに書いた数字を 全部 入れてね',
-    min: 16, max: 45, mask: false, free: true, keep: true, group: 4,
+    min: 16, max: 52, mask: false, free: true, keep: true, group: 4,
     onOk: function (val, retry, done) {
       var r = fkRead(val);
       if (!r) { retry('数字が ちがうようじゃ。ノートと くらべて なおしてね'); return; }
@@ -1909,7 +2099,10 @@ function fkApply(r) {
   r.scrolls.forEach(function (k) { if (!P.scrolls[k]) { P.scrolls[k] = now; addS++; } });
   r.bosses.forEach(function (b) { if (!P.bosses[b]) { P.bosses[b] = true; addB++; } });
   (r.gold || []).forEach(function (k) { if ((P.cells[k] || 0) < 3) { P.cells[k] = 3; addG++; } });
-  var op = okuProf(), addO = 0;
+  var op = okuProf(), addO = 0, addF = 0;
+  /* お札は、この端末で まだ奥の院に のぼっていないとき（＝新しい端末）だけ もどす。同じ端末で 使った札を ふやせないように */
+  var freshOku = !op.dan && !Object.keys(op.men).length && !fudaTotal();
+  if (r.fuda && freshOku) FUDA.forEach(function (f) { var c = Math.min(FUDA_MAX, r.fuda[f.id] || 0); if (c) { op.fuda[f.id] = c; addF += c; } });
   if (r.oku) {
     if (r.oku > op.dan) { op.dan = r.oku; addO = 1; }
     for (var oi = 1; oi <= r.oku; oi++) op.men[oi] = op.men[oi] || 1;
@@ -1923,6 +2116,7 @@ function fkApply(r) {
   if (addB) got.push('師範 ' + addB + '人');
   if (addG) got.push('金の九九 ' + addG + 'こ');
   if (addO) got.push('奥の院 ' + OKU[op.dan].name);
+  if (addF) got.push('お札 ' + addF + 'まい');
   var msg = '<div style="font-size:20px">' + (op.dan ? OKU[op.dan].name : (isMeijin() ? '九九名人' : BELTS[P.belt].n)) + ' ・ 巻物 ' + scrollCount() + '本 ・ 金 ' + goldCount() + 'こ</div>';
   msg += '<div style="margin-top:6px">' + (got.length ? got.join('・') + ' が もどったぞ！' : 'この端末の記録と同じじゃった。') + '</div>';
   if (before) msg += '<div class="t-note" style="margin-top:6px">この端末にあった記録は そのまま のこしたぞ</div>';
@@ -1935,7 +2129,8 @@ function fkApply(r) {
 
 /* ---------- 奥の院（九九名人の上・初段〜十段）2026-12-03 ----------
    九九名人（黒帯＋九九表ぜんぶ金）になると ひらく。テストプレイヤーは いつでも入れる。
-   1つの段＝ ①修行（全部正解で免状）→ ②昇段しけん（相手と勝負）。段位は端末だけに のこす（サーバーには送らない）。
+   1つの段＝ ①修行（全部正解で免状・前の自分の影と競走）→ ②昇段の道（地図：門番→分かれ道→昇段しけん）。段位・お札は端末だけに のこす（サーバーには送らない）。
+   2026-12-04 冒険：地図・お札・必殺技・相手の技・謎の扉・自分の影。
    ★13 このファイルにも 斜線を2つ並べて書かない */
 var OKU_BOSS = {
   1: { name: '白狐の師範', img: 'oku_a1', hi: 'ほほほ。九九名人が来たか。わらわの はやわざに ついてこられるかの？', lose: 'みごとじゃ。その速さ、本物じゃな', win: 'まだまだじゃの。また おいで' },
@@ -1957,7 +2152,41 @@ var OKU = [null,
   { name: '九段', title: '伝説', t: '2けた × 2けた', d: 'どんな2けたどうしでも', ex: '47 × 68 ＝ ？', boss: 5, hp: 5, time: 240, n: 5, bg: 'bg_oku3' },
   { name: '十段', title: '九九神', t: '全部まぜて', d: '四段から九段の問題が まざって出る', ex: '何が出るかは お楽しみ', boss: 6, hp: 10, time: 300, n: 10, bg: 'bg_oku3' }
 ];
+/* ---------- 冒険のデータ（2026-12-04） ---------- */
+var OKU_ZAKO = [
+  { name: '小鬼の見習い', img: 'oku_z1', hi: 'ここは通さないぞ！' },
+  { name: 'ちょうちんおばけ', img: 'oku_z2', hi: 'べろべろ〜。計算で勝負だ！' },
+  { name: 'からかさおばけ', img: 'oku_z3', hi: 'ぴょんぴょん。ついてこられるかな？' }
+];
+var OKU_ELITE = { name: '赤鬼の用心棒', img: 'oku_z4', hi: 'がはは。おれに勝てたら 札を2まい やろう！' };
+var OKU_ZHP = [0, 5, 4, 4, 4, 4, 4, 3, 3, 2, 3];
+var OKU_EHP = [0, 7, 6, 6, 6, 6, 6, 4, 4, 3, 4];
+/* 相手の技：段ごとの相手が使う。bake＝数字が漢字にばける／kakure＝問題がかくれる／kaminari＝雷が落ちる前に答える／kaze＝数字キーが吹きとぶ／yomigaeri＝1回よみがえる／ikari＝いろいろな技 */
+var OKU_WAZA = {
+  bake: { n: 'ばけ文字', s: '数字が 漢字に ばけた！' },
+  kakure: { n: 'かくれみの', s: '問題が すぐに かくれるぞ。おぼえろ！' },
+  kaminari: { n: 'いなずま', s: '雷が落ちる前に 答えろ！' },
+  kaze: { n: 'つむじ風', s: '数字キーが 吹きとばされた！' }
+};
+var OKU_BOSS_WAZA = { 1: 'bake', 2: 'kakure', 3: 'kaminari', 4: 'kaze', 5: 'yomigaeri', 6: 'ikari' };
+var OKU_LIM = { 1: 5, 2: 12, 3: 8, 4: 10, 5: 14, 6: 14, 7: 14, 8: 22, 9: 50 };
+var FUDA = [
+  { id: 'toki', k: '時', n: '時とめの札', d: '10秒 時間が止まる', c: '#1d6fb8' },
+  { id: 'tobi', k: '飛', n: 'とばしの札', d: 'いまの問題を とばす', c: '#2e9e5b' },
+  { id: 'shibo', k: '絞', n: 'しぼりの札', d: '札が へる／答えの 最初の数字が 見える', c: '#8a4bb8' },
+  { id: 'iyashi', k: '癒', n: 'いやしの札', d: 'ハートが 1つ もどる', c: '#e0508a' },
+  { id: 'mamori', k: '守', n: 'まもりの札', d: 'つぎの まちがいを 1回 ふせぐ', c: '#b8860b' },
+  { id: 'ikazuchi', k: '雷', n: 'いかずちの札', d: '相手に 2ダメージ', c: '#c8102e' }
+];
+var FUDA_MAX = 7, BAG_MAX = 3, GAUGE_MAX = 5;
+var OKU_FORK = {
+  chest: { n: '宝箱', img: 'oku_m1', d: 'お札が 1まい 手に入る' },
+  rest: { n: '休み処', img: 'oku_m2', d: 'ハートが 全部もどる。必殺ゲージ ＋2' },
+  elite: { n: '強敵', img: 'oku_z4', d: '赤鬼の用心棒と勝負。勝てば お札 2まい' },
+  door: { n: '謎の扉', img: 'oku_m3', d: 'なぞを とけば お札 1まい。時間は気にしなくてよい' }
+};
 var O = null;
+var R = null;
 var okuTick = null;
 
 function okuProf() {
@@ -1965,6 +2194,8 @@ function okuProf() {
   if (!P.oku.men) P.oku.men = {};
   if (!P.oku.best) P.oku.best = {};
   if (!P.oku.win) P.oku.win = {};
+  if (!P.oku.fuda || typeof P.oku.fuda !== 'object') P.oku.fuda = {};
+  if (!P.oku.ghost || typeof P.oku.ghost !== 'object') P.oku.ghost = {};
   P.oku.dan = Math.max(0, Math.min(10, Number(P.oku.dan) || 0));
   return P.oku;
 }
@@ -1985,13 +2216,42 @@ function okuBelt(dan) {
 }
 function okuRank() { var d = okuProf().dan; return d ? OKU[d].name + '（' + OKU[d].title + '）' : ''; }
 
+/* ---------- お札 ---------- */
+function fudaOf(id) { for (var i = 0; i < FUDA.length; i++) if (FUDA[i].id === id) return FUDA[i]; return FUDA[0]; }
+function fudaCount(id) { return Math.max(0, Math.min(FUDA_MAX, Math.floor(Number(okuProf().fuda[id]) || 0))); }
+function fudaTotal() { var t = 0; FUDA.forEach(function (f) { t += fudaCount(f.id); }); return t; }
+function fudaChip(id, cls) { var f = fudaOf(id); return '<span class="fuda ' + (cls || '') + '" style="--fc:' + f.c + '">' + f.k + '</span>'; }
+/* 1まい手に入れる。どの札も7まいまで。全部7まいなら 何も足さない */
+function okuGain() {
+  var p = okuProf(), can = FUDA.filter(function (f) { return fudaCount(f.id) < FUDA_MAX; });
+  if (!can.length) return null;
+  var f = pick(can);
+  p.fuda[f.id] = fudaCount(f.id) + 1;
+  if (R && R.bag.length < BAG_MAX) R.bag.push(f.id);
+  saveProf();
+  return f;
+}
+function okuGainHtml(list) {
+  var got = list.filter(function (f) { return !!f; });
+  if (!got.length) return '<div class="got-n">お札は もう いっぱいじゃ（どの札も ' + FUDA_MAX + 'まいまで）</div>';
+  return '<div class="got-f">' + got.map(function (f) { return fudaChip(f.id, 'big pop'); }).join('') + '</div><div class="got-n">' + got.map(function (f) { return f.n + '<small>' + f.d + '</small>'; }).join('<br>') + '</div>';
+}
+function okuFudaList() {
+  sKa();
+  var h = '<h3>もっている お札</h3><div class="t-note" style="text-align:center">昇段の道で 3まいまで 持っていける。使うと なくなるぞ。<br>修行を 全部正解・宝箱・謎の扉・強敵で 手に入る。</div><div class="fl">';
+  FUDA.forEach(function (f) { h += '<div class="fl-r' + (fudaCount(f.id) ? '' : ' none') + '">' + fudaChip(f.id) + '<div class="fl-t"><b>' + f.n + '</b><br>' + f.d + '</div><div class="fl-c">' + fudaCount(f.id) + '<small>まい</small></div></div>'; });
+  h += '</div><div class="row-btns"><button class="g-btn" onclick="closeOkuModal()">とじる</button></div>';
+  $('okuMIn').innerHTML = h;
+  $('okuModal').classList.add('active');
+}
+
 /* ---------- 問題づくり ---------- */
 function okuR(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
 function okuMul(a, b) {
   if (Math.random() < 0.5 && a < 20 && b < 20) { var t = a; a = b; b = t; }
   return { type: 'k', tpl: [a + ' × ' + b + ' ＝ ', 0], ans: [a * b], full: a + ' × ' + b + ' ＝ ' + (a * b), label: '答えを打って「けってい」' };
 }
-function okuQ(n) {
+function okuQ0(n) {
   var a, b, i, q;
   if (n === 1) {
     a = okuR(2, 9); b = okuR(2, 9);
@@ -2028,6 +2288,7 @@ function okuQ(n) {
   }
   return okuQ(pick([4, 5, 5, 6, 7, 8, 8, 9]));
 }
+function okuQ(n) { var q = okuQ0(n); if (!q.lv) q.lv = n; return q; }
 function okuGen(n, cnt) {
   var out = [], seen = {}, guard = 0;
   while (out.length < cnt && guard < cnt * 40) {
@@ -2040,6 +2301,17 @@ function okuGen(n, cnt) {
   return out;
 }
 
+
+/* 漢数字（白狐の ばけ文字） */
+function okuKan(n) {
+  n = Number(n);
+  var d = '〇一二三四五六七八九';
+  if (n >= 100) return '百' + (n % 100 ? okuKan(n % 100) : '');
+  if (n < 10) return d.charAt(n);
+  var t = Math.floor(n / 10), o = n % 10;
+  return (t > 1 ? d.charAt(t) : '') + '十' + (o ? d.charAt(o) : '');
+}
+
 /* ---------- 奥の院の画面 ---------- */
 function openOku() {
   stopAll();
@@ -2047,12 +2319,12 @@ function openOku() {
   var p = okuProf();
   if (!canOku()) { openMenu(); return; }
   var mx = okuMax(), cur = Math.min(p.dan + 1, 10);
-  var h = '<div class="head"><button class="back" onclick="sKa();openMenu()">◀ 修行の間</button><span class="plaque">奥の院</span></div>';
+  var h = '<div class="head"><button class="back" onclick="sKa();openMenu()">◀ 修行の間</button><span class="plaque">奥の院</span><button class="fuda-btn" onclick="okuFudaList()">' + fudaChip('toki', 'mini') + ' お札 ' + fudaTotal() + 'まい</button></div>';
   var line;
   if (p.dan >= 10) line = '十段、九九神じゃ。もう教えることはない。いつでも けいこに来るがよい';
   else if (cur > mx) line = '先生の指定で、いまは ' + OKU[mx].name + 'までじゃ。ここまでの段で うでを みがこう';
   else if (!p.men[cur]) line = OKU[cur].name + 'への道じゃ。まず修行で 免状を とるのじゃ';
-  else line = '免状を とったな。' + OKU_BOSS[OKU[cur].boss].name + 'との 昇段しけんに いどむのじゃ';
+  else line = '免状を とったな。昇段の道を進み、' + OKU_BOSS[OKU[cur].boss].name + 'に いどむのじゃ';
   h += '<div class="sensei" style="margin-bottom:12px"><img src="' + img('shihan1') + '" alt=""><div class="bubble pop">' + line + '</div></div>';
   if (p.dan >= 10) {
     h += '<div class="oku-now"><img class="oku-face" src="' + img('oku_b3') + '" alt=""><div class="oku-info"><div class="oku-dan">十段<span>九九神</span></div><div class="oku-t">奥の院を きわめた！</div><div class="oku-d">下の段を えらぶと、何度でも けいこできる。</div></div></div>';
@@ -2077,8 +2349,8 @@ function okuCard(n) {
   h += '<div class="oku-dan">' + o.name + '<span>' + o.title + '</span></div>';
   h += '<div class="oku-t">' + o.t + '</div><div class="oku-d">' + o.d + '<br><b>' + o.ex + '</b></div>';
   h += '<div class="oku-steps">';
-  h += '<button class="w-btn red" onclick="okuStart(' + n + ',\'shugyo\')">' + (men ? '修行を もう一度' : '① 修行する') + '<small>' + o.n + '問 全部正解で 免状' + (p.best[n] ? ' ・ じこベスト ' + Number(p.best[n]).toFixed(1) + '秒' : '') + '</small></button>';
-  h += '<button class="w-btn gold' + (men ? '' : ' off') + '" onclick="okuStart(' + n + ',\'shiken\')">' + (done ? 'もう一度 勝負する' : '② 昇段しけん') + '<small>' + (men ? bo.name + 'と 勝負' + (p.win[n] ? ' ・ さいこう ' + Number(p.win[n]).toFixed(1) + '秒' : '') : '免状を とると いどめる') + '</small></button>';
+  h += '<button class="w-btn red" onclick="okuStart(' + n + ',\'shugyo\')">' + (men ? '修行を もう一度' : '① 修行する') + '<small>' + o.n + '問 全部正解で ' + (men ? 'お札 1まい' : '免状と お札') + (p.best[n] ? ' ・ じこベスト ' + Number(p.best[n]).toFixed(1) + '秒' : '') + '</small></button>';
+  h += '<button class="w-btn gold' + (men ? '' : ' off') + '" onclick="okuStart(' + n + ',\'shiken\')">' + (done ? 'もう一度 道を行く' : '② 昇段の道') + '<small>' + (men ? '門番 → 分かれ道 → ' + bo.name + (p.win[n] ? ' ・ さいこう ' + Number(p.win[n]).toFixed(1) + '秒' : '') : '免状を とると いどめる') + '</small></button>';
   h += '</div></div>';
   return h;
 }
@@ -2091,7 +2363,19 @@ function okuPick(n) {
 }
 function closeOkuModal() { $('okuModal').classList.remove('active'); }
 
-/* ---------- 修行・昇段しけん ---------- */
+/* 演出の帯（技・必殺・札）。押せない・すぐ消える */
+var okuCutT = null;
+function okuCut(big, small, pic, cls) {
+  var el = $('okuCut');
+  el.className = '';
+  el.innerHTML = '<div class="cut-band ' + (cls || '') + '">' + (pic ? '<img src="' + img(pic) + '" alt="">' : '') + '<div><div class="cut-b">' + big + '</div>' + (small ? '<div class="cut-s">' + small + '</div>' : '') + '</div></div>';
+  void el.offsetWidth;
+  el.className = 'show';
+  clearTimeout(okuCutT);
+  okuCutT = setTimeout(function () { el.className = ''; }, 1100);
+}
+
+/* ---------- 入口：修行／昇段の道 ---------- */
 function okuStart(n, kind) {
   loadProf();
   var p = okuProf();
@@ -2101,16 +2385,167 @@ function okuStart(n, kind) {
   closeOkuModal();
   stopAll();
   G = null;
-  var o = OKU[n];
-  O = { n: n, kind: kind, def: o, boss: OKU_BOSS[o.boss], qs: okuGen(n, kind === 'shiken' ? 40 : o.n), i: 0, correct: 0, combo: 0, maxCombo: 0, misses: [], busy: true, over: false, start: 0, elapsed: 0, input: [''], f: 0, picked: [], hp: o.hp, hearts: 3, qStart: 0 };
-  setBg(o.bg);
-  $('pBoss').style.display = kind === 'shiken' ? '' : 'none';
-  if (kind === 'shiken') {
-    $('pBossName').textContent = O.boss.name;
-    $('pBossImg').src = img(O.boss.img);
-    $('pBossImg').className = '';
-    okuPaintBoss();
+  if (kind === 'shugyo') { okuPlay(n, 'shugyo'); return; }
+  if (fudaTotal() > 0) okuBagPick(n); else okuRunBegin(n, []);
+}
+/* 道に持っていく札をえらぶ（3まいまで） */
+var okuBagSel = null;
+function okuBagPick(n) {
+  okuBagSel = { n: n, c: {} };
+  var h = '<h3>' + OKU[n].name + '・昇段の道</h3><div class="t-note" style="text-align:center">持っていく お札を えらぼう（3まいまで）。使った札は なくなるぞ。</div><div class="fl">';
+  FUDA.forEach(function (f) {
+    if (!fudaCount(f.id)) return;
+    h += '<div class="fl-r">' + fudaChip(f.id) + '<div class="fl-t"><b>' + f.n + '</b>（' + fudaCount(f.id) + 'まい）<br>' + f.d + '</div><div class="fl-pm"><button class="pm" onclick="okuBagAdd(\'' + f.id + '\',-1)">−</button><b id="bagN_' + f.id + '">0</b><button class="pm" onclick="okuBagAdd(\'' + f.id + '\',1)">＋</button></div></div>';
+  });
+  h += '</div><div class="bag-sum" id="bagSum">えらんだ札：0 / ' + BAG_MAX + '</div>';
+  h += '<div class="row-btns"><button class="g-btn" onclick="closeOkuModal()">やめる</button><button class="p-btn" id="bagGo" onclick="okuBagGo()">出発する</button></div>';
+  $('okuMIn').innerHTML = h;
+  $('okuModal').classList.add('active');
+}
+function okuBagAdd(id, d) {
+  if (!okuBagSel) return;
+  var c = okuBagSel.c, tot = 0;
+  Object.keys(c).forEach(function (k) { tot += c[k]; });
+  var v = (c[id] || 0) + d;
+  if (v < 0 || v > fudaCount(id)) { sNg(); return; }
+  if (d > 0 && tot >= BAG_MAX) { sNg(); toast('持っていけるのは ' + BAG_MAX + 'まいまでじゃ'); return; }
+  c[id] = v; sKa();
+  $('bagN_' + id).textContent = v;
+  $('bagSum').textContent = 'えらんだ札：' + (tot + d) + ' / ' + BAG_MAX;
+}
+function okuBagGo() {
+  if (!okuBagSel) return;
+  var s = okuBagSel, bag = [];
+  okuBagSel = null;
+  FUDA.forEach(function (f) { for (var i = 0; i < (s.c[f.id] || 0); i++) bag.push(f.id); });
+  sKa();
+  closeOkuModal();
+  okuRunBegin(s.n, bag);
+}
+
+/* ---------- 昇段の道（地図） ---------- */
+function okuRunBegin(n, bag) {
+  stopAll();
+  G = null;
+  var nodes = [{ t: 'zako', z: Math.floor(Math.random() * OKU_ZAKO.length) }, { t: 'fork', opts: shuffle(['chest', 'rest', 'elite', 'door']).slice(0, 3), sel: '' }];
+  if (n >= 6) nodes.push({ t: 'fork', opts: shuffle(['chest', 'rest', 'elite', 'door']).slice(0, 3), sel: '' });
+  nodes.push({ t: 'boss' });
+  R = { n: n, def: OKU[n], nodes: nodes, pos: 0, hearts: 3, gauge: 0, bag: bag.slice(0, BAG_MAX), shield: false, note: null, lock: false, door: null };
+  okuMap(true);
+}
+function okuHeartsHtml() {
+  var h = '';
+  for (var i = 0; i < 3; i++) h += i < R.hearts ? '❤️' : '🖤';
+  return h + (R.shield ? '<span class="shield">守</span>' : '');
+}
+function okuGaugeHtml() {
+  var h = '';
+  for (var i = 0; i < GAUGE_MAX; i++) h += '<i class="' + (i < R.gauge ? 'on' : '') + '"></i>';
+  return h;
+}
+function okuNodeIcon(nd) {
+  if (nd.t === 'zako') return img(OKU_ZAKO[nd.z].img);
+  if (nd.t === 'boss') return img(OKU_BOSS[R.def.boss].img);
+  return nd.sel ? img(OKU_FORK[nd.sel].img) : '';
+}
+function okuMap(first) {
+  if (!R) return;
+  var o = R.def, bo = OKU_BOSS[o.boss], nd = R.nodes[R.pos], h = '';
+  $('okuMap').style.backgroundImage = img(o.bg) ? 'url(' + img(o.bg) + ')' : '';
+  h += '<div class="head"><button class="back" onclick="okuRunQuit()">× やめる</button><span class="plaque">' + o.name + '・昇段の道</span></div>';
+  h += '<div class="map-st"><span class="hearts" id="mapHearts">' + okuHeartsHtml() + '</span><span class="gauge"><b>必殺</b>' + okuGaugeHtml() + '</span><span class="bag">' + (R.bag.length ? R.bag.map(function (id) { return fudaChip(id, 'mini'); }).join('') : '<small>札なし</small>') + '</span></div>';
+  h += '<div class="map-road">';
+  R.nodes.forEach(function (x, i) {
+    var st = i < R.pos ? ' done' : (i === R.pos ? ' cur' : ''), ic = okuNodeIcon(x);
+    if (i) h += '<i class="map-ln' + (i <= R.pos ? ' done' : '') + '"></i>';
+    h += '<div class="map-nd' + st + (x.t === 'boss' ? ' boss' : '') + '">' + (i === R.pos ? '<img class="map-me" src="' + img('deshi1') + '" alt="">' : '') + '<div class="map-ic">' + (ic ? '<img src="' + ic + '" alt="">' : '<b>？</b>') + '</div><div class="map-nm">' + (x.t === 'zako' ? '門番' : (x.t === 'boss' ? '昇段しけん' : (x.sel ? OKU_FORK[x.sel].n : '分かれ道'))) + '</div></div>';
+  });
+  h += '</div><div class="map-panel" id="mapPanel">';
+  if (R.note) {
+    h += '<div class="map-note">' + R.note + '</div><div class="row-btns"><button class="w-btn red" onclick="okuNoteGo()">すすむ ▶</button></div>';
+  } else if (nd.t === 'zako') {
+    var z = OKU_ZAKO[nd.z];
+    h += '<div class="map-vs"><img src="' + img(z.img) + '" alt=""><div><div class="mv-n">門番：' + z.name + '</div><div class="mv-s">「' + z.hi + '」</div><div class="mv-d">' + o.t + '（体力 ' + OKU_ZHP[R.n] + '）。まちがえると ハートがへる。ハートは この先も そのままじゃ</div></div></div><div class="row-btns"><button class="w-btn red" onclick="okuNodeGo()">たたかう</button></div>';
+  } else if (nd.t === 'fork') {
+    h += '<div class="map-q">分かれ道じゃ。どの道を行く？</div><div class="fork">';
+    nd.opts.forEach(function (k) { var f = OKU_FORK[k]; h += '<button class="fork-c" onclick="okuFork(\'' + k + '\')"><img src="' + img(f.img) + '" alt=""><div class="fk-n">' + f.n + '</div><div class="fk-d">' + f.d + '</div></button>'; });
+    h += '</div>';
+  } else {
+    h += '<div class="map-vs"><img src="' + img(bo.img) + '" alt=""><div><div class="mv-n">昇段しけん：' + bo.name + '</div><div class="mv-s">「' + bo.hi + '」</div><div class="mv-d">' + okuBossTip(o.boss) + '</div></div></div><div class="row-btns"><button class="w-btn gold" onclick="okuNodeGo()">いどむ</button></div>';
   }
+  h += '</div>';
+  $('okuMapIn').innerHTML = h;
+  show('okuMap');
+  if (first) sRoll();
+}
+function okuBossTip(b) {
+  var w = OKU_BOSS_WAZA[b];
+  if (w === 'yomigaeri') return '技「よみがえり」：たおしても 1回 よみがえる。必殺技は とっておくのじゃ';
+  if (w === 'ikari') return '技「竜のいかり」：体力が半分になると 技が ふえる。かまえを見たら 必殺技で うちやぶれ';
+  return '技「' + OKU_WAZA[w].n + '」：' + OKU_WAZA[w].s + ' かまえを見たら 必殺技で うちやぶれる';
+}
+function okuRunQuit() {
+  confirmBox('道を ひきかえす？', '使った お札は もどりません。手に入れた お札は のこります。', 'ひきかえす', 'つづける', function (ok) { if (ok) openOku(); });
+}
+function okuNoteGo() {
+  if (!R || !R.note) return;
+  sKa();
+  R.note = null; R.lock = false;
+  R.pos = Math.min(R.pos + 1, R.nodes.length - 1);
+  okuMap();
+}
+function okuFork(k) {
+  if (!R || R.lock || R.note) return;
+  var nd = R.nodes[R.pos];
+  if (nd.t !== 'fork' || nd.opts.indexOf(k) < 0) return;
+  R.lock = true;
+  nd.sel = k;
+  sKa();
+  if (k === 'chest') {
+    var f = okuGain();
+    sFan(); petals(20);
+    R.note = '<img class="note-pic" src="' + img('oku_m1') + '" alt=""><div><div class="note-t">宝箱を あけた！</div>' + okuGainHtml([f]) + '</div>';
+    okuMap();
+  } else if (k === 'rest') {
+    var full = R.hearts >= 3;
+    R.hearts = 3; R.gauge = Math.min(GAUGE_MAX, R.gauge + 2);
+    sOk();
+    R.note = '<img class="note-pic" src="' + img('oku_m2') + '" alt=""><div><div class="note-t">休み処で ひとやすみ</div><div class="got-n">だんごを食べて 元気になった。<br>' + (full ? 'ハートは 満タンのまま。' : 'ハートが 全部もどった。') + '必殺ゲージ ＋2</div></div>';
+    okuMap();
+  } else if (k === 'elite') {
+    okuPlay(R.n, 'elite');
+  } else {
+    okuDoorOpen();
+  }
+}
+function okuNodeGo() {
+  if (!R || R.lock || R.note) return;
+  var nd = R.nodes[R.pos];
+  if (nd.t === 'zako') { R.lock = true; sKa(); okuPlay(R.n, 'zako'); }
+  else if (nd.t === 'boss') { R.lock = true; sKa(); okuPlay(R.n, 'boss'); }
+}
+
+/* ---------- 修行・たたかい ---------- */
+function okuPlay(n, kind) {
+  clearInterval(okuTick); okuTick = null;
+  if (O) O.over = true;
+  var o = OKU[n], p = okuProf(), en = null;
+  if (kind === 'boss') { var b = OKU_BOSS[o.boss]; en = { name: b.name, img: b.img, hp: o.hp, time: o.time, waza: OKU_BOSS_WAZA[o.boss], every: 3 }; }
+  else if (kind === 'zako') { var z = OKU_ZAKO[R.nodes[R.pos].z]; en = { name: z.name, img: z.img, hp: OKU_ZHP[n], time: 0, waza: '', every: 0 }; }
+  else if (kind === 'elite') { var ew = OKU_BOSS_WAZA[o.boss]; en = { name: OKU_ELITE.name, img: OKU_ELITE.img, hp: OKU_EHP[n], time: 0, waza: (ew === 'yomigaeri' ? '' : ew), every: 4 }; }
+  O = { n: n, kind: kind, fight: !!en, en: en, def: o, boss: OKU_BOSS[o.boss], qs: okuGen(n, en ? 40 : o.n), i: 0, correct: 0, combo: 0, maxCombo: 0, misses: [], busy: true, over: false, start: 0, elapsed: 0, frozen: 0, freezeTo: 0, last: 0, input: [''], f: 0, picked: [], hp: en ? en.hp : 0, qStart: 0, qlim: 0, wz: '', hidden: false, cancel: false, revived: false, seed: Math.floor(Math.random() * 3), lap: [], ghost: null };
+  if (kind === 'shugyo') { var gh = p.ghost[n]; if (gh && gh.length === o.n && gh[gh.length - 1] > 0) O.ghost = gh; }
+  setBg(o.bg);
+  $('pBoss').style.display = en ? '' : 'none';
+  $('pOkuBar').style.display = en ? '' : 'none';
+  $('pRace').style.display = O.ghost ? '' : 'none';
+  if (en) {
+    $('pBossName').textContent = en.name;
+    $('pBossImg').src = img(en.img);
+    $('pBossImg').className = '';
+    okuPaintBoss(); okuPaintBar();
+  }
+  if (O.ghost) { $('rcM').src = img('deshi1'); $('rcK').src = img('deshi1'); $('rcT').textContent = '前の自分の影（' + Number(O.ghost[O.ghost.length - 1]).toFixed(1) + '秒）'; okuPaintRace(); }
   $('pCombo').textContent = '';
   $('pChoices').innerHTML = ''; $('pChoices').style.display = '';
   $('pKeypad').style.display = 'none';
@@ -2118,7 +2553,7 @@ function okuStart(n, kind) {
   $('pLabel').textContent = '';
   $('pQtime').style.display = o.qsec ? '' : 'none';
   $('pQtimeI').style.width = '100%';
-  setSensei(1, kind === 'shiken' ? O.boss.name + 'との勝負じゃ。正解でこうげき、まちがえるとハートがへるぞ' : o.name + 'の修行、' + o.t + '。はじめ！');
+  setSensei(1, en ? en.name + 'との勝負じゃ。正解でこうげき、まちがえるとハートがへるぞ' : o.name + 'の修行、' + o.t + '。はじめ！' + (O.ghost ? '前の自分の影に 勝てるかの？' : ''));
   okuPaintTimer(); okuPaintProg();
   show('play');
   var me = O;
@@ -2126,12 +2561,12 @@ function okuStart(n, kind) {
     if (O !== me || me.over) return;
     countdown(function () {
       if (O !== me || me.over) return;
-      me.start = Date.now();
+      me.start = Date.now(); me.last = me.start;
       okuTick = setInterval(okuOnTick, 100);
       okuNext();
     });
   };
-  if (kind === 'shiken') okuVs(go); else go();
+  if (kind === 'boss') okuVs(go); else go();
 }
 function okuVs(done) {
   var el = $('okuVs'), bo = O.boss, fired = false;
@@ -2143,74 +2578,148 @@ function okuVs(done) {
   setTimeout(go, 3600);
 }
 function okuPaintBoss() {
-  $('pHp').style.width = Math.max(0, O.hp / O.def.hp * 100) + '%';
+  if (!O || !O.fight) return;
+  $('pHp').style.width = Math.max(0, O.hp / O.en.hp * 100) + '%';
+  $('pHearts').innerHTML = R ? okuHeartsHtml() : '';
+}
+function okuPaintBar() {
+  if (!O || !O.fight || !R) return;
+  var b = $('pHis'), full = R.gauge >= GAUGE_MAX;
+  b.classList.toggle('full', full);
+  $('pHisP').innerHTML = okuGaugeHtml();
+  $('pHisT').textContent = full ? '必殺！おす' : '必殺';
   var h = '';
-  for (var i = 0; i < 3; i++) h += i < O.hearts ? '❤️' : '🖤';
-  $('pHearts').textContent = h;
+  R.bag.forEach(function (id, i) { var f = fudaOf(id); h += '<button class="fuda use" style="--fc:' + f.c + '" onclick="okuUse(' + i + ')" title="' + f.n + '">' + f.k + '</button>'; });
+  $('pBag').innerHTML = h || '<small class="nobag">札なし</small>';
+}
+function okuPaintRace() {
+  if (!O || !O.ghost) return;
+  var len = O.ghost.length, k = 0;
+  for (var i = 0; i < len; i++) if (O.ghost[i] <= O.elapsed) k++;
+  $('rcK').style.left = (k / len * 100) + '%';
+  $('rcM').style.left = (Math.min(O.i, len) / len * 100) + '%';
 }
 function okuPaintTimer() {
   var t = $('pTimer');
   if (!O) return;
-  if (O.kind === 'shiken') {
-    var left = Math.max(0, O.def.time - (O.elapsed || 0));
+  if (O.fight && O.en.time) {
+    var left = Math.max(0, O.en.time - (O.elapsed || 0));
     t.textContent = 'のこり ' + left.toFixed(1);
     t.classList.toggle('hurry', left <= 10);
+  } else if (O.fight) {
+    t.textContent = '時間は 気にせず';
+    t.classList.remove('hurry');
   } else {
     t.textContent = (O.elapsed || 0).toFixed(1) + ' 秒';
     t.classList.remove('hurry');
   }
+  t.classList.toggle('frozen', !!O.freezeTo && Date.now() < O.freezeTo && !!O.tokiOn);
 }
 function okuPaintProg() {
   if (!O) return;
   var p = $('pProg'), t = $('pProgT');
-  if (O.kind === 'shiken') { p.style.width = ((O.def.hp - O.hp) / O.def.hp * 100) + '%'; t.textContent = 'こうげき ' + (O.def.hp - O.hp) + '/' + O.def.hp; }
+  if (O.fight) { p.style.width = ((O.en.hp - O.hp) / O.en.hp * 100) + '%'; t.textContent = 'こうげき ' + (O.en.hp - O.hp) + '/' + O.en.hp; }
   else { p.style.width = (O.i / O.qs.length * 100) + '%'; t.textContent = Math.min(O.i + 1, O.qs.length) + ' / ' + O.qs.length; }
+}
+function okuFreeze(ms, toki) {
+  if (!O) return;
+  O.freezeTo = Math.max(O.freezeTo, Date.now() + ms);
+  if (toki) O.tokiOn = true;
 }
 function okuOnTick() {
   if (!O || O.over) return;
-  O.elapsed = (Date.now() - O.start) / 1000;
+  var now = Date.now(), dt = now - O.last;
+  O.last = now;
+  if (O.fight && now < O.freezeTo) { O.frozen += dt; if (O.qStart) O.qStart += dt; }
+  else if (O.tokiOn) O.tokiOn = false;
+  O.elapsed = (now - O.start - O.frozen) / 1000;
   okuPaintTimer();
-  if (O.kind === 'shiken' && O.elapsed >= O.def.time) { okuEnd(); return; }
-  if (O.def.qsec && !O.busy && O.qStart) {
-    var e = (Date.now() - O.qStart) / 1000;
-    $('pQtimeI').style.width = Math.max(0, 100 - e / O.def.qsec * 100) + '%';
-    if (e >= O.def.qsec) {
+  if (O.ghost) okuPaintRace();
+  if (O.fight && O.en.time && O.elapsed >= O.en.time) { okuEnd(); return; }
+  if (O.qlim && !O.busy && O.qStart) {
+    var e = (now - O.qStart) / 1000;
+    $('pQtimeI').style.width = Math.max(0, 100 - e / O.qlim * 100) + '%';
+    if (e >= O.qlim) {
+      var q = O.qs[O.i];
       O.busy = true;
-      $('pChoices').classList.add('lock');
-      okuHint(O.qs[O.i]);
-      okuJudge(false, O.qs[O.i], true);
+      if (q.type === 'k') { $('pKeypad').classList.add('lock'); O.hidden = false; okuPaintInput(true); }
+      else { $('pChoices').classList.add('lock'); okuHint(q); }
+      if (O.wz === 'kaminari') okuCut('ピシャーン！', '雷が 落ちた', '', 'thunder');
+      okuJudge(false, q, true);
     }
   }
+}
+/* i 問目に 相手が使う技（なければ ''）。かまえの予告と 本番で 同じ答えになるように 乱数は使わない */
+function okuWazaAt(i) {
+  if (!O || !O.fight || !O.en.waza) return '';
+  var w = O.en.waza, q = O.qs[i];
+  if (!q || w === 'yomigaeri') return '';
+  if (w === 'ikari') {
+    var rage = O.hp <= O.en.hp / 2;
+    if (rage ? i % 2 !== 1 : i % 3 !== 2) return '';
+    if (q.type !== 'k') return 'kaminari';
+    return ['kakure', 'kaze', 'kaminari'][(i + O.seed) % 3];
+  }
+  if (i % O.en.every !== O.en.every - 1) return '';
+  if (w === 'bake') return q.type === 'k' ? '' : 'bake';
+  if (w === 'kakure' || w === 'kaze') return q.type === 'k' ? w : '';
+  return w;
 }
 function okuNext() {
   if (!O || O.over) return;
   if (O.i >= O.qs.length) {
-    if (O.kind === 'shiken') O.qs = O.qs.concat(okuGen(O.n, 20)); else { okuEnd(); return; }
+    if (O.fight) O.qs = O.qs.concat(okuGen(O.n, 20)); else { okuEnd(); return; }
   }
-  var q = O.qs[O.i];
+  var wz = okuWazaAt(O.i), me = O;
+  if (wz && O.cancel) { wz = ''; O.cancel = false; }
+  O.wz = wz; O.hidden = false;
+  if (O.fight) {
+    var kamae = !!okuWazaAt(O.i + 1) && !O.cancel;
+    $('pBossImg').classList.toggle('kamae', kamae);
+    $('pBossName').innerHTML = O.en.name + (kamae ? '<span class="kamae-t">技の かまえ！</span>' : '');
+  }
+  if (!wz) { okuShowQ(); return; }
+  O.busy = true;
+  $('pChoices').classList.add('lock'); $('pKeypad').classList.add('lock');
+  okuFreeze(950);
+  okuCut(OKU_WAZA[wz].n, OKU_WAZA[wz].s, O.en.img, 'waza');
+  sHit();
+  setTimeout(function () { if (O !== me || me.over) return; okuShowQ(); }, 950);
+}
+function okuShowQ() {
+  var q = O.qs[O.i], wz = O.wz, me = O, at = O.i;
   O.busy = false; O.picked = []; O.input = q.ans ? q.ans.map(function () { return ''; }) : ['']; O.f = 0;
-  $('pLabel').textContent = q.label;
+  O.qlim = O.def.qsec && q.lv === 1 ? O.def.qsec + (wz === 'bake' ? 2 : 0) : 0;
+  if (wz === 'kaminari') O.qlim = OKU_LIM[q.lv] || 14;
+  $('pQtime').style.display = O.qlim ? '' : 'none';
+  $('pQtimeI').style.width = '100%';
+  $('pQbox').classList.toggle('thunder', wz === 'kaminari');
+  $('pLabel').textContent = wz === 'kaminari' ? '雷が落ちる前に！ ' + q.label : q.label;
   var qe = $('pQ');
   qe.classList.toggle('long', !!q.long);
   okuPaintProg();
   if (q.type === 'k') {
     $('pChoices').style.display = 'none';
     $('pKeypad').style.display = '';
-    okuKeypad();
+    okuKeypad(wz === 'kaze');
+    if (wz === 'kakure') setTimeout(function () { if (O !== me || me.over || me.i !== at || me.busy) return; me.hidden = true; okuPaintInput(); }, q.long ? 4500 : 2500);
   } else {
     qe.innerHTML = q.html;
     $('pKeypad').style.display = 'none';
     var box = $('pChoices'), h = '';
     box.style.display = '';
     box.classList.remove('lock');
-    q.choices.forEach(function (c) { h += '<button class="choice' + (c.t.length > 3 ? ' small' : '') + '" data-v="' + c.v + '">' + c.t + '</button>'; });
+    q.choices.forEach(function (c) {
+      var t = c.t;
+      if (wz === 'bake') t = q.type === 'm' ? c.v.split('x').map(okuKan).join('×') : okuKan(c.v);
+      h += '<button class="choice' + (t.length > 3 ? ' small' : '') + (wz === 'bake' ? ' bake' : '') + '" data-v="' + c.v + '">' + t + '</button>';
+    });
     box.innerHTML = h;
     var bs = box.querySelectorAll('.choice');
     for (var i = 0; i < bs.length; i++) bs[i].onclick = okuChoice;
   }
   qe.classList.remove('zoom'); void qe.offsetWidth; qe.classList.add('zoom');
   O.qStart = Date.now();
-  if (O.def.qsec) $('pQtimeI').style.width = '100%';
 }
 function okuHint(q) {
   var bs = $('pChoices').querySelectorAll('.choice');
@@ -2240,10 +2749,11 @@ function okuChoice(ev) {
   else { btn.classList.add('ng'); okuHint(q); }
   okuJudge(ok, q);
 }
-function okuKeypad() {
-  var kp = $('pKeypad'), h = '';
-  [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(function (n) { h += '<button class="key" data-k="' + n + '">' + n + '</button>'; });
-  h += '<button class="key del" data-k="del">⌫</button><button class="key" data-k="0">0</button><button class="key go" data-k="go" id="okuGo">けってい</button>';
+function okuKeypad(blown) {
+  var kp = $('pKeypad'), h = '', order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+  if (blown) order = shuffle(order);
+  for (var j = 0; j < 9; j++) h += '<button class="key' + (blown ? ' blown' : '') + '" data-k="' + order[j] + '" style="animation-delay:' + (j * 30) + 'ms">' + order[j] + '</button>';
+  h += '<button class="key del" data-k="del">⌫</button><button class="key' + (blown ? ' blown' : '') + '" data-k="' + order[9] + '">' + order[9] + '</button><button class="key go" data-k="go" id="okuGo">けってい</button>';
   kp.innerHTML = h;
   kp.classList.remove('lock');
   var ks = kp.querySelectorAll('.key');
@@ -2253,7 +2763,7 @@ function okuKeypad() {
 function okuPaintInput(fix) {
   var q = O.qs[O.i], h = '';
   q.tpl.forEach(function (x) {
-    if (typeof x === 'string') { h += x; return; }
+    if (typeof x === 'string') { h += O.hidden && !fix ? '<span class="kakure">' + x.replace(/[0-9]/g, '？') + '</span>' : x; return; }
     if (fix) {
       var good = Number(O.input[x]) === q.ans[x];
       h += (good ? '' : '<span class="hole ngv">' + (O.input[x] || '？') + '</span> ') + '<span class="hole okv">' + q.ans[x] + '</span>';
@@ -2279,7 +2789,7 @@ function okuKey(k) {
     $('pKeypad').classList.add('lock');
     var ok = true;
     for (var i = 0; i < q.ans.length; i++) if (Number(O.input[i]) !== q.ans[i]) ok = false;
-    if (!ok) okuPaintInput(true);
+    if (!ok) { O.hidden = false; okuPaintInput(true); }
     okuJudge(ok, q);
     return;
   }
@@ -2288,8 +2798,14 @@ function okuKey(k) {
   O.input[O.f] += k; sKa(); okuPaintInput();
 }
 document.addEventListener('keydown', function (e) {
-  if (!O || O.over || G || !$('play').classList.contains('active')) return;
   if ($('confirmModal').classList.contains('active') || $('pinModal').classList.contains('active')) return;
+  if (R && R.door && $('okuDoor').classList.contains('active')) {
+    if (e.key >= '0' && e.key <= '9') okuDoorKey(e.key);
+    else if (e.key === 'Backspace') okuDoorKey('del');
+    else if (e.key === 'Enter') okuDoorKey('go');
+    return;
+  }
+  if (!O || O.over || G || !$('play').classList.contains('active')) return;
   if (e.key >= '0' && e.key <= '9') okuKey(e.key);
   else if (e.key === 'Backspace') okuKey('del');
   else if (e.key === 'Enter') okuKey('go');
@@ -2297,13 +2813,17 @@ document.addEventListener('keydown', function (e) {
 function okuJudge(ok, q, timeout) {
   if (ok) {
     O.correct++; O.combo++; O.maxCombo = Math.max(O.maxCombo, O.combo);
+    if (!O.fight) O.lap.push(Math.round(((Date.now() - O.start) / 1000) * 10) / 10);
     sOk();
     var c = $('pCombo');
     if (O.combo >= 3) { c.textContent = '🔥 ' + O.combo + ' コンボ！'; c.className = 'combo' + (O.combo >= 5 ? ' hot' : ''); }
     else { c.textContent = ''; c.className = 'combo'; }
     if (O.combo % 5 === 0) petals(24);
-    if (O.kind === 'shiken') okuHit();
-    if (O.combo % 3 === 0 || Math.random() < 0.3) setSensei(O.combo >= 5 ? 3 : 2, pick(PRAISE));
+    if (O.fight) {
+      if (R) { var was = R.gauge; R.gauge = Math.min(GAUGE_MAX, R.gauge + 1); if (was < GAUGE_MAX && R.gauge >= GAUGE_MAX) { sFan(); setSensei(3, '必殺ゲージが たまった！<b>「必殺」</b>を おすと 大ダメージじゃ'); } okuPaintBar(); }
+      okuDamage(O.combo >= 3 ? 2 : 1, '');
+    }
+    if ((!R || R.gauge < GAUGE_MAX) && (O.combo % 3 === 0 || Math.random() < 0.3)) setSensei(O.combo >= 5 ? 3 : 2, pick(PRAISE));
   } else {
     O.combo = 0;
     $('pCombo').textContent = '';
@@ -2311,7 +2831,7 @@ function okuJudge(ok, q, timeout) {
     sNg();
     var qb = $('pQbox'); qb.classList.remove('shake'); void qb.offsetWidth; qb.classList.add('shake');
     setSensei(4, (timeout ? '時間ぎれじゃ。あわてず いこう' : pick(CHEER)) + '<br><b style="color:#c8102e;font-size:1.15em">' + q.full + '</b>');
-    if (O.kind === 'shiken') okuAttack();
+    if (O.fight) { if (R) { R.gauge = Math.max(0, R.gauge - 2); okuPaintBar(); } okuAttack(); }
   }
   if (O.over) return;
   var me = O;
@@ -2321,39 +2841,122 @@ function okuJudge(ok, q, timeout) {
     okuNext();
   }, ok ? 450 : 1900);
 }
-function okuHit() {
-  var dmg = O.combo >= 3 ? 2 : 1, me = O;
+function okuDamage(dmg, label) {
+  var me = O;
   O.hp = Math.max(0, O.hp - dmg);
   sHit();
   var im = $('pBossImg'); im.classList.remove('hit'); void im.offsetWidth; im.classList.add('hit');
   var r = $('pBoss').getBoundingClientRect(), d = document.createElement('div');
-  d.className = 'dmg'; d.textContent = dmg >= 2 ? '会心！' + dmg : String(dmg);
+  d.className = 'dmg' + (dmg >= 3 ? ' big' : ''); d.textContent = label ? label + dmg : (dmg >= 2 ? '会心！' + dmg : String(dmg));
   d.style.left = (r.left + r.width / 2 - 30) + 'px'; d.style.top = (r.top + 30) + 'px';
   document.body.appendChild(d); setTimeout(function () { d.remove(); }, 900);
+  if (O.hp <= 0 && O.en.waza === 'yomigaeri' && !O.revived) {
+    O.revived = true;
+    O.hp = Math.max(1, Math.ceil(O.en.hp * 0.4));
+    okuFreeze(1200);
+    setTimeout(function () { if (O !== me || me.over) return; okuCut('よみがえり', '鳳凰は 炎の中から よみがえった！', me.en.img, 'waza'); sRoll(); okuPaintBoss(); okuPaintProg(); }, 350);
+    return;
+  }
   okuPaintBoss(); okuPaintProg();
   if (O.hp <= 0) { O.over = true; im.classList.add('down'); setTimeout(function () { if (O !== me) return; me.over = false; okuEnd(); }, 900); }
 }
 function okuAttack() {
   var me = O;
-  O.hearts--;
+  if (R && R.shield) {
+    R.shield = false;
+    okuCut('まもりの札', 'まちがいを 1回 ふせいだ！', '', 'fudacut');
+    okuPaintBoss();
+    return;
+  }
+  if (R) R.hearts--;
   var f = document.createElement('div'); f.className = 'flash'; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 450);
   okuPaintBoss();
-  if (O.hearts <= 0) { O.over = true; setTimeout(function () { if (O !== me) return; me.over = false; okuEnd(); }, 1600); }
+  if (R && R.hearts <= 0) { O.over = true; setTimeout(function () { if (O !== me) return; me.over = false; okuEnd(); }, 1600); }
+}
+/* 必殺技：ゲージが満タンのとき、好きな所で使う。3ダメージ。相手が かまえていたら 技も うちやぶる */
+function okuHissatsu() {
+  if (!O || !O.fight || O.over || !R) return;
+  if (R.gauge < GAUGE_MAX) { sKa(); toast('正解を つづけると たまるぞ（あと ' + (GAUGE_MAX - R.gauge) + '）'); return; }
+  if (O.busy || !O.start) return;
+  R.gauge = 0;
+  var broke = !!okuWazaAt(O.i + 1) && !O.cancel;
+  if (broke) { O.cancel = true; $('pBossImg').classList.remove('kamae'); $('pBossName').textContent = O.en.name; }
+  okuCut('必殺 九九一閃！', broke ? '相手の技を うちやぶった！' : '', 'deshi4', 'hissatsu');
+  sRoll(); petals(16);
+  okuFreeze(700);
+  okuPaintBar();
+  okuDamage(3, '必殺！');
+}
+/* お札を使う（使うと なくなる） */
+function okuUse(idx) {
+  if (!O || !O.fight || O.over || O.busy || !O.start || !R) return;
+  var id = R.bag[idx], q = O.qs[O.i], me = O;
+  if (!id || !q) return;
+  if (id === 'iyashi' && R.hearts >= 3) { sKa(); toast('ハートは 満タンじゃ'); return; }
+  if (id === 'mamori' && R.shield) { sKa(); toast('まもりは もう はってある'); return; }
+  if (id === 'toki' && !O.en.time && !O.qlim) { sKa(); toast('ここは 時間を気にしなくてよい。とっておこう'); return; }
+  R.bag.splice(idx, 1);
+  var p = okuProf();
+  p.fuda[id] = Math.max(0, fudaCount(id) - 1);
+  saveProf();
+  var f = fudaOf(id);
+  okuCut(f.n, f.d, '', 'fudacut');
+  sFan();
+  if (id === 'toki') okuFreeze(10000, true);
+  else if (id === 'tobi') {
+    O.busy = true;
+    $('pChoices').classList.add('lock'); $('pKeypad').classList.add('lock');
+    okuFreeze(500);
+    setTimeout(function () { if (O !== me || me.over) return; me.i++; okuNext(); }, 500);
+  } else if (id === 'shibo') {
+    if (q.type === 'k') {
+      var a = String(q.ans[O.f]);
+      $('pLabel').textContent = 'ヒント：' + (q.ans.length > 1 ? (O.f ? 'あまり' : '商') + 'は ' : '答えは ') + a.charAt(0) + (a.length > 1 ? new Array(a.length).join('□') + '（' + a.length + 'けた）' : '');
+    } else {
+      var wrong = [], bs = $('pChoices').querySelectorAll('.choice');
+      for (var i = 0; i < bs.length; i++) if (q.ok.indexOf(bs[i].getAttribute('data-v')) < 0 && !bs[i].classList.contains('gone')) wrong.push(bs[i]);
+      shuffle(wrong).slice(0, Math.ceil(wrong.length * 0.6)).forEach(function (b) { b.classList.add('gone'); });
+    }
+  } else if (id === 'iyashi') { R.hearts = Math.min(3, R.hearts + 1); }
+  else if (id === 'mamori') { R.shield = true; }
+  else if (id === 'ikazuchi') { okuDamage(2, '雷！'); }
+  okuPaintBoss(); okuPaintBar();
 }
 function okuEnd() {
   if (!O || O.over) return;
   O.over = true;
   clearInterval(okuTick); okuTick = null;
-  var p = okuProf(), n = O.n, time = Math.round(((Date.now() - O.start) / 1000) * 10) / 10;
-  if (O.kind === 'shiken') time = Math.min(time, O.def.time);
-  var r = { kind: O.kind, n: n, time: time, correct: O.correct, total: O.kind === 'shiken' ? O.i : O.qs.length, misses: O.misses.slice(), maxCombo: O.maxCombo, pass: false, gets: [], newRec: '', up: false, hp: O.hp };
+  var p = okuProf(), n = O.n, time = Math.round(((Date.now() - O.start - O.frozen) / 1000) * 10) / 10;
+  if (O.fight && O.en.time) time = Math.min(time, O.en.time);
+  $('pBossImg').classList.remove('kamae');
+  $('pQbox').classList.remove('thunder');
   P.plays++;
+  if (O.kind === 'zako' || O.kind === 'elite') {
+    if (O.hp <= 0 && R) {
+      var gets = O.kind === 'elite' ? [okuGain(), okuGain()] : [];
+      saveProf();
+      sFan(); petals(24);
+      R.note = '<img class="note-pic" src="' + img(O.en.img) + '" alt=""><div><div class="note-t">' + O.en.name + 'に 勝った！</div>' + (O.kind === 'elite' ? okuGainHtml(gets) : '<div class="got-n">' + O.correct + '問 正解 ・ さいだい ' + O.maxCombo + 'コンボ</div>') + '</div>';
+      O = null;
+      okuMap();
+      return;
+    }
+    saveProf();
+    okuResult({ kind: 'shiken', n: n, time: time, correct: O.correct, total: O.i, misses: O.misses.slice(), maxCombo: O.maxCombo, pass: false, gets: [], newRec: '', up: false, hp: O.hp, foe: O.en });
+    R = null;
+    return;
+  }
+  var r = { kind: O.kind === 'boss' ? 'shiken' : 'shugyo', n: n, time: time, correct: O.correct, total: O.fight ? O.i : O.qs.length, misses: O.misses.slice(), maxCombo: O.maxCombo, pass: false, gets: [], newRec: '', up: false, hp: O.hp, foe: O.en, fuda: null, kage: '' };
   if (O.kind === 'shugyo') {
     r.pass = O.correct === O.qs.length;
     if (r.pass) {
       if (!p.men[n]) { p.men[n] = 1; r.gets.push(OKU[n].name + 'の 免状'); }
       var old = p.best[n];
+      var gt = O.ghost ? O.ghost[O.ghost.length - 1] : 0;
+      if (gt) r.kage = time < gt ? 'win' : 'lose';
       if (!old || time < old) { if (old) r.newRec = '新記録！ ' + (old - time).toFixed(1) + '秒 はやくなった'; p.best[n] = time; }
+      if (!gt || time < gt) { var lap = O.lap.slice(0, O.qs.length); lap[lap.length - 1] = time; p.ghost[n] = lap; }
+      r.fuda = okuGain();
     }
   } else {
     r.pass = O.hp <= 0;
@@ -2362,6 +2965,7 @@ function okuEnd() {
       var ow = p.win[n];
       if (!ow || time < ow) { if (ow) r.newRec = '新記録！ ' + (ow - time).toFixed(1) + '秒 はやく勝った'; p.win[n] = time; }
     }
+    R = null;
   }
   saveProf();
   okuResult(r);
@@ -2372,26 +2976,29 @@ function okuResult(r) {
     title = r.pass ? '免状' : 'おしい！';
     line2 = r.correct + ' / ' + r.total + ' 正解 ・ ' + r.time.toFixed(1) + '秒';
     sub = o.name + 'の修行 ・ ' + o.t;
-    say = r.pass ? '見事じゃ！つぎは ' + bo.name + 'との 昇段しけんじゃ' : pick(['全部正解で 免状じゃ。もう一度いこう', 'あと少しじゃ。まちがえた式を たしかめよう', 'ゆっくりでよい。正確さが先じゃ']);
+    say = r.pass ? (r.kage === 'win' ? '前の自分の影に 勝ったな。見事じゃ！' : (r.kage === 'lose' ? '全部正解じゃ。影には あと少しで とどくぞ' : '見事じゃ！つぎは 昇段の道を進むのじゃ')) : pick(['全部正解で 免状じゃ。もう一度いこう', 'あと少しじゃ。まちがえた式を たしかめよう', 'ゆっくりでよい。正確さが先じゃ']);
     face = '<img src="' + img(r.pass ? 'shihan2' : 'shihan4') + '" alt="">';
   } else {
+    var foe = r.foe || { name: bo.name, img: bo.img };
     title = r.pass ? '勝利' : 'おしい！';
-    line2 = r.pass ? bo.name + 'に 勝った！ ' + r.time.toFixed(1) + '秒' : bo.name + 'の体力 のこり ' + r.hp;
+    line2 = r.pass ? foe.name + 'に 勝った！ ' + r.time.toFixed(1) + '秒' : foe.name + 'の体力 のこり ' + r.hp;
     sub = 'さいだい ' + r.maxCombo + 'コンボ（3コンボから 会心の一撃）';
-    say = r.pass ? bo.lose : bo.win;
-    face = '<img class="oku-rface" src="' + img(bo.img) + '" alt="">';
+    say = r.pass ? bo.lose : (foe.name === bo.name ? bo.win : 'まだまだ！修行で お札を集めて、また来い！');
+    face = '<img class="oku-rface" src="' + img(foe.img) + '" alt="">';
   }
   h += '<div class="kake"><div class="rod"></div><div class="cloth"><div class="sheet" style="position:relative">';
   if (r.pass) h += '<div class="hanko">' + (r.kind === 'shiken' ? '勝' : '免状') + '</div>';
   h += '<div class="r-title ' + (r.pass ? 'pass' : 'fail') + '">' + title + '</div>';
   h += '<div class="r-line">' + line2 + '</div><div class="r-sub">' + sub + '</div>';
   if (r.newRec) h += '<div class="r-new">' + r.newRec + '</div>';
+  if (r.kage === 'win') h += '<div class="r-new">前の自分の影に 勝った！</div>';
   if (r.gets.length) h += '<div class="r-get"><span class="maki on"><i></i></span> ' + r.gets.join('<br>') + ' を手に入れた！</div>';
+  if (r.fuda) h += '<div class="r-get r-fuda">' + fudaChip(r.fuda.id, 'pop') + ' ' + r.fuda.n + ' を手に入れた！<small>' + r.fuda.d + '</small></div>';
   if (r.misses.length) h += '<div class="r-miss">まちがえた式（正しい答え）：<br>' + r.misses.join('<br>') + '</div>';
   h += '</div></div><div class="rod"></div></div>';
   h += '<div class="r-sensei"><div class="sensei">' + face + '<div class="bubble pop">' + say + '</div></div></div>';
   h += '<div class="r-btns">';
-  if (r.kind === 'shugyo' && r.pass) h += '<button class="w-btn gold" onclick="okuStart(' + r.n + ',\'shiken\')">昇段しけんへ</button>';
+  if (r.kind === 'shugyo' && r.pass) h += '<button class="w-btn gold" onclick="okuStart(' + r.n + ',\'shiken\')">昇段の道へ</button>';
   h += '<button class="w-btn' + (r.pass ? '' : ' red') + '" onclick="okuStart(' + r.n + ',\'' + r.kind + '\')">もう一度</button>';
   h += '<button class="w-btn' + (r.kind === 'shiken' && r.pass ? ' red' : '') + '" onclick="sKa();openOku()">奥の院へ</button></div>';
   $('resultIn').innerHTML = h;
@@ -2408,6 +3015,117 @@ function okuDanUp(n) {
   $('beltUp').classList.add('show');
   sRoll(); petals(n >= 10 ? 120 : 60);
 }
+
+/* ---------- 謎の扉（速さは問わない・まちがえても ハートはへらない） ---------- */
+function okuDoorMake(n) {
+  var kinds = n <= 2 ? ['wa', 'ana'] : (n <= 5 ? ['wa', 'ana', 'gyaku'] : ['wa', 'ana', 'gyaku', 'max']);
+  var k = pick(kinds), a, b, c, x, big = n >= 5;
+  if (k === 'wa') {
+    var top = big ? 12 : 9;
+    do { a = okuR(2, top); b = okuR(2, top); } while (a >= b);
+    var tiles = [];
+    for (x = 1; x <= top; x++) tiles.push(x);
+    return { k: k, tiles: tiles, ok: [a, b], sel: [], html: '<div class="dq-l">かけると <b>' + (a * b) + '</b>、たすと <b>' + (a + b) + '</b> になる<br>2つの数を えらぼう</div>', hints: ['かけて ' + (a * b) + ' になる組み合わせを 全部 思い出そう', 'その中で、たすと ' + (a + b) + ' になるのは どれかな', '1つは ' + a + ' じゃ'], full: a + ' × ' + b + ' ＝ ' + (a * b) + '、' + a + ' ＋ ' + b + ' ＝ ' + (a + b) };
+  }
+  if (k === 'ana') {
+    var r0 = big ? okuR(11, 17) : okuR(2, 7), c0 = okuR(2, 7), hr = okuR(0, 2), hc = okuR(0, 2), g = '<div class="dq-l">九九表の かけらじゃ。<b>？</b>に入る数は？</div><div class="dq-grid">';
+    for (a = 0; a < 3; a++) for (b = 0; b < 3; b++) g += '<span' + (a === hr && b === hc ? ' class="q">？' : '>' + ((r0 + a) * (c0 + b))) + '</span>';
+    return { k: k, ans: (r0 + hr) * (c0 + hc), input: '', html: g + '</div>', hints: ['横に見ると、いくつずつ ふえているかな', 'たてに見ても、同じ数ずつ ふえているぞ', '？の段は ' + (r0 + hr) + 'ずつ ふえる'], full: (r0 + hr) + ' × ' + (c0 + hc) + ' ＝ ' + ((r0 + hr) * (c0 + hc)) };
+  }
+  if (k === 'gyaku') {
+    a = okuR(3, 9); x = big ? okuR(11, 19) : okuR(3, 9); b = okuR(1, a - 1);
+    return { k: k, ans: x, input: '', html: '<div class="dq-l">ある数に <b>' + a + '</b> をかけて <b>' + b + '</b> をたすと <b>' + (a * x + b) + '</b>。<br>ある数は？</div>', hints: ['さいごに ' + b + ' をたしている。先に ' + b + ' をひいてみよう', (a * x + b) + ' − ' + b + ' ＝ ' + (a * x) + '。これは ' + a + ' の何倍かな', (a * x) + ' ÷ ' + a + ' を考えよう'], full: x + ' × ' + a + ' ＋ ' + b + ' ＝ ' + (a * x + b) };
+  }
+  var ds;
+  do { ds = [okuR(1, 9), okuR(1, 9), okuR(1, 9)]; } while (ds[0] === ds[1] || ds[1] === ds[2] || ds[0] === ds[2]);
+  var best = 0, bf = '';
+  [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].forEach(function (pm) { var v = (ds[pm[0]] * 10 + ds[pm[1]]) * ds[pm[2]]; if (v > best) { best = v; bf = '' + ds[pm[0]] + ds[pm[1]] + ' × ' + ds[pm[2]]; } });
+  return { k: k, ans: best, input: '', html: '<div class="dq-l">数字カード <span class="dq-cd">' + ds[0] + '</span><span class="dq-cd">' + ds[1] + '</span><span class="dq-cd">' + ds[2] + '</span> を 1まいずつ使って<br><b>□□ × □</b> を作る。<br>答えが いちばん大きくなるとき、その答えは？</div>', hints: ['6通りの ならべ方がある。大きい数字を どこに置くと とくかな', 'いちばん大きい数字を「かける数」に置いた式も ためそう', '式は ' + bf + ' じゃ'], full: bf + ' ＝ ' + best };
+}
+function okuDoorOpen() {
+  if (!R) return;
+  R.door = okuDoorMake(R.n);
+  R.door.tries = 0; R.door.busy = false;
+  var d = R.door, h = '';
+  $('okuDoor').style.backgroundImage = img(R.def.bg) ? 'url(' + img(R.def.bg) + ')' : '';
+  h += '<div class="head"><button class="back" onclick="okuDoorGiveUp()">あきらめて すすむ</button><span class="plaque">謎の扉</span></div>';
+  h += '<div class="door-box"><img class="door-pic" id="doorPic" src="' + img('oku_m3') + '" alt=""><div class="door-q"><div class="dq-note">時間は 気にしなくてよい。まちがえても ハートは へらないぞ</div>' + d.html;
+  if (d.k === 'wa') {
+    h += '<div class="dq-tiles" id="dqTiles">';
+    d.tiles.forEach(function (t) { h += '<button class="dq-t" data-t="' + t + '" onclick="okuDoorTile(' + t + ')">' + t + '</button>'; });
+    h += '</div>';
+  } else {
+    h += '<div class="dq-in" id="dqIn">？</div><div class="keypad dq-pad" id="dqPad">';
+    [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(function (k) { h += '<button class="key" onclick="okuDoorKey(\'' + k + '\')">' + k + '</button>'; });
+    h += '<button class="key del" onclick="okuDoorKey(\'del\')">⌫</button><button class="key" onclick="okuDoorKey(\'0\')">0</button><button class="key go" onclick="okuDoorKey(\'go\')">けってい</button></div>';
+  }
+  h += '<div class="dq-hint" id="dqHint"></div></div></div>';
+  $('okuDoorIn').innerHTML = h;
+  show('okuDoor');
+  sRoll();
+}
+function okuDoorTile(t) {
+  var d = R && R.door;
+  if (!d || d.busy || d.k !== 'wa') return;
+  var i = d.sel.indexOf(t);
+  if (i >= 0) d.sel.splice(i, 1); else if (d.sel.length < 2) d.sel.push(t);
+  sKa();
+  var bs = $('dqTiles').querySelectorAll('.dq-t');
+  for (var j = 0; j < bs.length; j++) bs[j].classList.toggle('on', d.sel.indexOf(Number(bs[j].getAttribute('data-t'))) >= 0);
+  if (d.sel.length < 2) return;
+  var ok = d.sel.indexOf(d.ok[0]) >= 0 && d.sel.indexOf(d.ok[1]) >= 0;
+  okuDoorJudge(ok);
+}
+function okuDoorKey(k) {
+  var d = R && R.door;
+  if (!d || d.busy || d.k === 'wa') return;
+  if (k === 'del') d.input = d.input.slice(0, -1);
+  else if (k === 'go') {
+    if (!d.input) { toast('数を打ってから おすのじゃ'); return; }
+    okuDoorJudge(Number(d.input) === d.ans);
+    return;
+  } else { if (d.input.length >= 4 || (d.input === '' && k === '0')) return; d.input += k; }
+  sKa();
+  $('dqIn').textContent = d.input || '？';
+}
+function okuDoorJudge(ok) {
+  var d = R.door, me = R;
+  d.busy = true;
+  if (ok) {
+    sFan(); petals(30);
+    $('doorPic').classList.add('open');
+    $('dqHint').innerHTML = '<b class="dq-ok">正解！ 扉が ひらいた</b>';
+    setTimeout(function () {
+      if (R !== me || !me.door) return;
+      var f = okuGain();
+      me.note = '<img class="note-pic" src="' + img('oku_m3') + '" alt=""><div><div class="note-t">謎を といた！</div><div class="got-n">' + d.full + '</div>' + okuGainHtml([f]) + '</div>';
+      me.door = null;
+      okuMap();
+    }, 1100);
+    return;
+  }
+  d.tries++;
+  sNg();
+  var box = $('okuDoorIn').querySelector('.door-q'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+  $('dqHint').innerHTML = 'ちがうようじゃ。<br><b>ヒント：' + d.hints[Math.min(d.tries, d.hints.length) - 1] + '</b>';
+  setTimeout(function () {
+    if (R !== me || me.door !== d) return;
+    d.busy = false;
+    if (d.k === 'wa') { d.sel = []; var bs = $('dqTiles').querySelectorAll('.dq-t'); for (var j = 0; j < bs.length; j++) bs[j].classList.remove('on'); }
+    else { d.input = ''; $('dqIn').textContent = '？'; }
+  }, 700);
+}
+function okuDoorGiveUp() {
+  if (!R || !R.door) return;
+  var d = R.door;
+  confirmBox('あきらめて すすむ？', 'お札は もらえません。', 'すすむ', 'もう少し考える', function (ok) {
+    if (!ok || !R || R.door !== d) return;
+    R.note = '<img class="note-pic" src="' + img('oku_m3') + '" alt=""><div><div class="note-t">扉は ひらかなかった</div><div class="got-n">答えは ' + d.full + '。<br>つぎは とけるぞ。先へ すすもう</div></div>';
+    R.door = null;
+    okuMap();
+  });
+}
+
 /* 九九名人になって はじめて修行の間に来たとき、1回だけ知らせる */
 function okuAnnounce() {
   var p = okuProf();
