@@ -656,6 +656,46 @@ button.fuda.use:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,
   .dq-in { font-size: clamp(24px, 5vh, 40px); margin: 2px 0; }
   .dq-hint { min-height: 1.6em; margin-top: 4px; }
 }
+
+/* ---------- 名人までの冒険（2026-12-04） ---------- */
+.fuda em { position: absolute; right: -8px; bottom: -8px; min-width: 20px; height: 20px; line-height: 16px; border-radius: 10px; background: #2b1a0e; color: #fff; border: 2px solid #ffd76a; font-family: var(--round, sans-serif); font-style: normal; font-size: 12px; font-weight: 900; text-align: center; padding: 0 3px; }
+.choice.swap { animation: swapIn .35s cubic-bezier(.2,1.4,.4,1); }
+@keyframes swapIn { from { transform: scale(.6) rotate(-12deg); opacity: .2; } to { transform: none; opacity: 1; } }
+.choice.blown { animation: blown .5s cubic-bezier(.2,.9,.3,1.2) both; }
+.qbox.gold { border-color: #e8b923; background: linear-gradient(180deg, #fff8d6, #ffe58a); box-shadow: 0 0 0 5px #fff3b0 inset, 0 0 28px rgba(255,200,40,.95); }
+.qbox.gold .qlabel { color: #a86a00; font-size: 18px; font-weight: 900; }
+.dmg.gold { color: #fff3a0; text-shadow: 3px 3px 0 #a86a00, 0 0 20px #ffb300; }
+#play.fever::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 5; border: 8px solid rgba(255,140,0,.85); box-shadow: inset 0 0 90px 30px rgba(255,90,0,.8); animation: feverGlow .5s infinite alternate; }
+@keyframes feverGlow { from { opacity: .55; } to { opacity: 1; } }
+.qbox.fever { border-color: #ff6a00; box-shadow: 0 0 0 5px #ffe0c0 inset, 0 0 30px rgba(255,110,0,.9); }
+
+/* 2026-12-04 スマホ幅の師範戦：お札6まいが 右にはみ出していた */
+@media (max-width: 560px) {
+  .okubar { gap: 6px; }
+  .hissatsu { gap: 4px; font-size: 13px; padding: 3px 6px; }
+  .hissatsu .gauge i { width: 9px; height: 9px; border-width: 1.5px; }
+  .fbag { gap: 5px; }
+  #play .fbag .fuda { width: clamp(24px, 7.2vw, 34px); height: clamp(32px, 9.6vw, 44px); font-size: clamp(15px, 4.6vw, 22px); border-width: 2px; padding-top: 4px; }
+  #play .fbag .fuda::before { width: 10px; height: 3px; margin-left: -5px; top: 2px; }
+  .fuda em { min-width: 16px; height: 16px; line-height: 13px; font-size: 10px; right: -6px; bottom: -6px; }
+}
+
+/* 2026-12-04 いちばん小さいスマホ（320×568）：謎の扉の数字キーが下に切れていた */
+@media (max-width: 560px) and (max-height: 640px) {
+  #okuDoor .head { margin-bottom: 4px; flex-wrap: nowrap; }
+  #okuDoor .head .back { font-size: 13px; padding: 4px 8px; }
+  #okuDoor .plaque { font-size: 17px; padding: 4px 10px; }
+  .dq-note { display: none; }
+  .dq-l { font-size: 15px; line-height: 1.3; }
+  .dq-grid { gap: 3px; margin: 3px 0; }
+  .dq-grid span { min-width: 2.2em; padding: 1px 4px; font-size: 17px; border-width: 2px; }
+  .dq-tiles { gap: 5px; margin: 6px auto 2px; }
+  .dq-t { font-size: 18px; padding: 4px 0; }
+  .dq-in { font-size: 20px; margin: 1px 0; border-width: 3px; }
+  .dq-pad { gap: 4px; margin-top: 2px; }
+  .dq-pad .key { padding: 1px 0; font-size: 18px; border-width: 2px; }
+  .dq-hint { font-size: 13px; min-height: 1.2em; margin-top: 2px; }
+}
 </style>
 </head>
 <body>
@@ -704,7 +744,7 @@ button.fuda.use:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,
       </div>
     </div>
     <div class="okubar" id="pOkuBar" style="display:none">
-      <button class="hissatsu" id="pHis" onclick="okuHissatsu()"><b id="pHisT">必殺</b><span class="gauge" id="pHisP"></span></button>
+      <button class="hissatsu" id="pHis" onclick="hisPress()"><b id="pHisT">必殺</b><span class="gauge" id="pHisP"></span></button>
       <div class="fbag" id="pBag"></div>
     </div>
     <div class="race" id="pRace" style="display:none">
@@ -914,6 +954,7 @@ function specText() {
   var ok = okuMax();
   if (ok < 10) a.push(ok ? '奥の院は ' + OKU[ok].name + 'まで' : '奥の院は お休み');
   if (ok > 0 && okuFree()) a.push('奥の院は だれでも入れる');
+  if (c.bouken === false) a.push('冒険の要素なし');
   if (!a.length) return '';
   return (c.mode === 'only' ? '先生の指定：' : '先生のおすすめ：') + a.join(' ／ ');
 }
@@ -1288,7 +1329,7 @@ function pickDan(d) {
   sKa();
   S.dan = d;
   if (S.flow === 'kumite') startKumite();
-  else if (S.flow === 'boss') startBoss();
+  else if (S.flow === 'boss') kBossGate();
   else openCourseSel();
 }
 
@@ -1402,7 +1443,9 @@ function stopAll() {
   clearInterval(okuTick); okuTick = null;
   if (O) { O.over = true; O = null; }
   R = null;
+  DOOR = null;
   var cut = $('okuCut'); if (cut) cut.className = '';
+  var pl = $('play'); if (pl) pl.classList.remove('fever');
   var vs = $('okuVs'); if (vs) { vs.classList.remove('show'); vs.onclick = null; }
 }
 function newGame(kind, qs) {
@@ -1424,6 +1467,7 @@ function startSingle() {
   $('pBoss').style.display = 'none';
   setSensei(1, danLabel(S.dan) + '、' + courseOf(S.course).name + '。はじめ！');
   beginPlay();
+  kSetup();
 }
 function startNigate() {
   sKa();
@@ -1448,6 +1492,7 @@ function startKumite() {
   $('pBoss').style.display = 'none';
   setSensei(1, '60秒で何問とけるかのう？');
   beginPlay();
+  kSetup();
 }
 function startBoss() {
   S.course = 'answer';
@@ -1462,12 +1507,13 @@ function startBoss() {
   paintBoss();
   setSensei(4, bo.name + 'じゃ！正解でこうげき、まちがえるとハートがへるぞ。');
   beginPlay();
+  kSetup();
 }
 function paintBoss() {
   $('pHp').style.width = Math.max(0, G.hp / G.boss.hp * 100) + '%';
   var h = '';
   for (var i = 0; i < 3; i++) h += i < G.hearts ? '❤️' : '🖤';
-  $('pHearts').textContent = h;
+  $('pHearts').innerHTML = h + (G.shield ? '<span class="shield">守</span>' : '');
 }
 function beginPlay() {
   show('play');
@@ -1483,9 +1529,12 @@ function beginPlay() {
   $('pQbox').classList.remove('thunder');
   $('pQ').classList.remove('long');
   paintTimer(); paintProg();
+  /* 2026-12-04 カウントダウン中に やり直すと、前のカウントダウンが 新しい修行の時計を2つ動かし、つぎの修行が すぐ終わっていた。自分の修行のときだけ 動かす */
+  var me = G;
   countdown(function () {
-    if (!G || G.over) return;
+    if (!G || G.over || G !== me) return;
     G.start = Date.now();
+    clearInterval(tick);
     tick = setInterval(onTick, 100);
     nextQ();
   });
@@ -1504,11 +1553,13 @@ function countdown(done) {
 }
 function limitSec() { return G.kind === 'kumite' ? KUMITE_SEC : (G.kind === 'boss' ? G.boss.time : 0); }
 function onTick() {
-  if (!G || G.over) return;
-  G.elapsed = (Date.now() - G.start) / 1000;
+  if (!G || G.over || !G.start) return;
+  kTick();
+  G.elapsed = (Date.now() - G.start - (G.frozen || 0)) / 1000;
   paintTimer();
   var lim = limitSec();
-  if (lim && G.elapsed >= lim) endGame(false);
+  if (lim && G.elapsed >= lim) { endGame(false); return; }
+  kAfterTick();
 }
 function paintTimer() {
   var t = $('pTimer'), lim = G ? limitSec() : 0;
@@ -1524,13 +1575,14 @@ function paintTimer() {
 function paintProg() {
   var p = $('pProg'), t = $('pProgT');
   if (!G) return;
-  if (G.kind === 'kumite') { p.style.width = Math.min(100, G.correct / 40 * 100) + '%'; t.textContent = G.correct + '問'; }
+  if (G.kind === 'kumite') { var sc = G.correct + (G.bonus || 0); p.style.width = Math.min(100, sc / 40 * 100) + '%'; t.textContent = sc + '問'; }
   else if (G.kind === 'boss') { p.style.width = ((G.boss.hp - G.hp) / G.boss.hp * 100) + '%'; t.textContent = 'こうげき ' + (G.boss.hp - G.hp) + '/' + G.boss.hp; }
   else { p.style.width = (G.i / G.qs.length * 100) + '%'; t.textContent = Math.min(G.i + 1, G.qs.length) + ' / ' + G.qs.length; }
 }
 function nextQ() {
   if (!G || G.over) return;
   if (G.i >= G.qs.length) { endGame(true); return; }
+  if (G.bk && kBeforeQ()) return;
   var q = G.qs[G.i];
   G.busy = false; G.picked = []; G.input = ''; G.qMiss = false;
   $('pLabel').textContent = qLabel(q);
@@ -1542,6 +1594,7 @@ function nextQ() {
     $('pChoices').style.display = 'none';
     $('pKeypad').style.display = '';
     buildKeypad();
+    kAfterQ(q);
     return;
   }
   $('pKeypad').style.display = 'none';
@@ -1555,6 +1608,7 @@ function nextQ() {
   box.innerHTML = h;
   var bs = box.querySelectorAll('.choice');
   for (var i = 0; i < bs.length; i++) bs[i].onclick = onChoice;
+  kAfterQ(q);
 }
 function onChoice(ev) {
   if (!G || G.busy || G.over) return;
@@ -1671,6 +1725,7 @@ function judge(ok, q) {
     setSensei(4, pick(CHEER) + '<br><b style="color:#c8102e;font-size:1.15em">' + full + '</b>');
     if (G.kind === 'boss') bossAttack();
   }
+  if (G.bk) kJudge(ok);
   saveProf();
   if (G.over) return;
   var wait = ok ? (G.kind === 'kumite' ? 260 : 450) : (G.kind === 'kumite' ? 1000 : 1500);
@@ -1694,6 +1749,7 @@ function bossHit() {
   if (G.hp <= 0) { G.over = true; im.classList.add('down'); setTimeout(function () { G.over = false; endGame(true); }, 900); }
 }
 function bossAttack() {
+  if (kGuard()) return;
   G.hearts--;
   var f = document.createElement('div'); f.className = 'flash'; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 450);
   paintBoss();
@@ -1711,7 +1767,7 @@ function endGame(finished) {
   if (!G || G.over) return;
   G.over = true;
   clearInterval(tick); tick = null;
-  var time = Math.round(((Date.now() - G.start) / 1000) * 10) / 10;
+  var time = Math.round(((Date.now() - G.start - (G.frozen || 0)) / 1000) * 10) / 10;
   var lim = limitSec();
   if (lim) time = Math.min(time, lim);
   var r = { kind: G.kind, time: time, correct: G.correct, total: G.kind === 'kumite' || G.kind === 'boss' ? G.i : G.qs.length, misses: G.misses.slice(), maxCombo: G.maxCombo, gets: [], newRec: null, pass: false };
@@ -1727,8 +1783,9 @@ function endGame(finished) {
       r.best = P.best[key];
     } else r.best = P.best[key];
   } else if (G.kind === 'kumite') {
-    var kb = P.kumite[S.dan] || 0;
-    if (G.correct > kb) { if (kb) r.newRec = '新記録！ ' + (G.correct - kb) + '問 ふえた'; P.kumite[S.dan] = G.correct; }
+    var kb = P.kumite[S.dan] || 0, ksc = G.correct + (G.bonus || 0);
+    r.score = ksc;
+    if (ksc > kb) { if (kb) r.newRec = '新記録！ ' + (ksc - kb) + '問 ふえた'; P.kumite[S.dan] = ksc; }
     r.best = P.kumite[S.dan] || 0;
     r.pass = true;
   } else if (G.kind === 'boss') {
@@ -1742,6 +1799,7 @@ function endGame(finished) {
     r.pass = G.correct === G.qs.length;
   }
   P.belt = Math.max(P.belt, beltIndexFor(scrollCount()));
+  kEnd(r);
   saveProf();
   sendRecord(r);
   showResult(r, oldBelt);
@@ -1763,7 +1821,7 @@ function showResult(r, oldBelt) {
     say = r.pass ? pick(['見事な修行であった！', '免状をさずけよう！', 'うむ、力がついてきたのう！']) : pick(['あと少しじゃ！もう一度いこう', 'まちがえた式は にがて札になったぞ', 'ゆっくりでよい。もう一度じゃ']);
     face = r.pass ? 2 : 4;
   } else if (r.kind === 'kumite') {
-    title = r.correct + '問';
+    title = (r.score || r.correct) + '問';
     line2 = '60秒で ' + r.correct + '問 正解 ・ さいだい ' + r.maxCombo + 'コンボ';
     sub = danLabel(S.dan) + ' ・ さいこう記録 ' + r.best + '問';
     say = r.newRec ? '記録をこえたのう！見事じゃ！' : '百人組手は 毎日やると のびるぞ';
@@ -1783,6 +1841,7 @@ function showResult(r, oldBelt) {
   if (sub) h += '<div class="r-sub">' + sub + '</div>';
   if (r.newRec) h += '<div class="r-new">' + r.newRec + '</div>';
   if (r.gets.length) h += '<div class="r-get"><span class="maki on"><i></i></span> ' + r.gets.join('<br>') + ' を手に入れた！</div>';
+  h += kResultHtml(r);
   if (r.misses.length) {
     h += '<div class="r-miss">まちがえた式（にがて札になったよ）：<br>';
     h += r.misses.map(function (k) { var a = k.split('x'); return a[0] + '×' + a[1] + '＝' + (a[0] * a[1]); }).join('　') + '</div>';
@@ -2101,7 +2160,7 @@ function fkApply(r) {
   (r.gold || []).forEach(function (k) { if ((P.cells[k] || 0) < 3) { P.cells[k] = 3; addG++; } });
   var op = okuProf(), addO = 0, addF = 0;
   /* お札は、この端末で まだ奥の院に のぼっていないとき（＝新しい端末）だけ もどす。同じ端末で 使った札を ふやせないように */
-  var freshOku = !op.dan && !Object.keys(op.men).length && !fudaTotal();
+  var freshOku = !op.dan && !Object.keys(op.men).length && !fudaTotal() && !op.got;
   if (r.fuda && freshOku) FUDA.forEach(function (f) { var c = Math.min(FUDA_MAX, r.fuda[f.id] || 0); if (c) { op.fuda[f.id] = c; addF += c; } });
   if (r.oku) {
     if (r.oku > op.dan) { op.dan = r.oku; addO = 1; }
@@ -2227,6 +2286,7 @@ function okuGain() {
   if (!can.length) return null;
   var f = pick(can);
   p.fuda[f.id] = fudaCount(f.id) + 1;
+  p.got = 1;
   if (R && R.bag.length < BAG_MAX) R.bag.push(f.id);
   saveProf();
   return f;
@@ -2799,7 +2859,7 @@ function okuKey(k) {
 }
 document.addEventListener('keydown', function (e) {
   if ($('confirmModal').classList.contains('active') || $('pinModal').classList.contains('active')) return;
-  if (R && R.door && $('okuDoor').classList.contains('active')) {
+  if (DOOR && $('okuDoor').classList.contains('active')) {
     if (e.key >= '0' && e.key <= '9') okuDoorKey(e.key);
     else if (e.key === 'Backspace') okuDoorKey('del');
     else if (e.key === 'Enter') okuDoorKey('go');
@@ -3042,14 +3102,16 @@ function okuDoorMake(n) {
   [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].forEach(function (pm) { var v = (ds[pm[0]] * 10 + ds[pm[1]]) * ds[pm[2]]; if (v > best) { best = v; bf = '' + ds[pm[0]] + ds[pm[1]] + ' × ' + ds[pm[2]]; } });
   return { k: k, ans: best, input: '', html: '<div class="dq-l">数字カード <span class="dq-cd">' + ds[0] + '</span><span class="dq-cd">' + ds[1] + '</span><span class="dq-cd">' + ds[2] + '</span> を 1まいずつ使って<br><b>□□ × □</b> を作る。<br>答えが いちばん大きくなるとき、その答えは？</div>', hints: ['6通りの ならべ方がある。大きい数字を どこに置くと とくかな', 'いちばん大きい数字を「かける数」に置いた式も ためそう', '式は ' + bf + ' じゃ'], full: bf + ' ＝ ' + best };
 }
-function okuDoorOpen() {
-  if (!R) return;
-  R.door = okuDoorMake(R.n);
-  R.door.tries = 0; R.door.busy = false;
-  var d = R.door, h = '';
-  $('okuDoor').style.backgroundImage = img(R.def.bg) ? 'url(' + img(R.def.bg) + ')' : '';
-  h += '<div class="head"><button class="back" onclick="okuDoorGiveUp()">あきらめて すすむ</button><span class="plaque">謎の扉</span></div>';
-  h += '<div class="door-box"><img class="door-pic" id="doorPic" src="' + img('oku_m3') + '" alt=""><div class="door-q"><div class="dq-note">時間は 気にしなくてよい。まちがえても ハートは へらないぞ</div>' + d.html;
+/* 謎の扉の画面は 奥の院と 師範戦の前で 共通。DOOR＝いま開いている扉
+   d.bg＝背景の絵／d.skip＝左上のボタンの字／d.noConfirm＝とばすとき聞かない／d.onOk(f)＝といた（f＝もらった札）／d.onSkip()＝とばした */
+var DOOR = null;
+function doorShow(d) {
+  d.tries = 0; d.busy = false;
+  DOOR = d;
+  var h = '';
+  $('okuDoor').style.backgroundImage = img(d.bg) ? 'url(' + img(d.bg) + ')' : '';
+  h += '<div class="head"><button class="back" onclick="okuDoorGiveUp()">' + (d.skip || 'あきらめて すすむ') + '</button><span class="plaque">謎の扉</span></div>';
+  h += '<div class="door-box"><img class="door-pic" id="doorPic" src="' + img('oku_m3') + '" alt=""><div class="door-q"><div class="dq-note">' + (d.note || '時間は 気にしなくてよい。まちがえても ハートは へらないぞ') + '</div>' + d.html;
   if (d.k === 'wa') {
     h += '<div class="dq-tiles" id="dqTiles">';
     d.tiles.forEach(function (t) { h += '<button class="dq-t" data-t="' + t + '" onclick="okuDoorTile(' + t + ')">' + t + '</button>'; });
@@ -3064,8 +3126,27 @@ function okuDoorOpen() {
   show('okuDoor');
   sRoll();
 }
+function okuDoorOpen() {
+  if (!R) return;
+  var me = R, d = okuDoorMake(R.n);
+  R.door = d;
+  d.bg = R.def.bg;
+  d.onOk = function (f) {
+    if (R !== me) return;
+    me.note = '<img class="note-pic" src="' + img('oku_m3') + '" alt=""><div><div class="note-t">謎を といた！</div><div class="got-n">' + d.full + '</div>' + okuGainHtml([f]) + '</div>';
+    me.door = null;
+    okuMap();
+  };
+  d.onSkip = function () {
+    if (R !== me) return;
+    me.note = '<img class="note-pic" src="' + img('oku_m3') + '" alt=""><div><div class="note-t">扉は ひらかなかった</div><div class="got-n">答えは ' + d.full + '。<br>つぎは とけるぞ。先へ すすもう</div></div>';
+    me.door = null;
+    okuMap();
+  };
+  doorShow(d);
+}
 function okuDoorTile(t) {
-  var d = R && R.door;
+  var d = DOOR;
   if (!d || d.busy || d.k !== 'wa') return;
   var i = d.sel.indexOf(t);
   if (i >= 0) d.sel.splice(i, 1); else if (d.sel.length < 2) d.sel.push(t);
@@ -3077,7 +3158,7 @@ function okuDoorTile(t) {
   okuDoorJudge(ok);
 }
 function okuDoorKey(k) {
-  var d = R && R.door;
+  var d = DOOR;
   if (!d || d.busy || d.k === 'wa') return;
   if (k === 'del') d.input = d.input.slice(0, -1);
   else if (k === 'go') {
@@ -3089,18 +3170,18 @@ function okuDoorKey(k) {
   $('dqIn').textContent = d.input || '？';
 }
 function okuDoorJudge(ok) {
-  var d = R.door, me = R;
+  var d = DOOR;
+  if (!d) return;
   d.busy = true;
   if (ok) {
     sFan(); petals(30);
     $('doorPic').classList.add('open');
     $('dqHint').innerHTML = '<b class="dq-ok">正解！ 扉が ひらいた</b>';
     setTimeout(function () {
-      if (R !== me || !me.door) return;
+      if (DOOR !== d) return;
+      DOOR = null;
       var f = okuGain();
-      me.note = '<img class="note-pic" src="' + img('oku_m3') + '" alt=""><div><div class="note-t">謎を といた！</div><div class="got-n">' + d.full + '</div>' + okuGainHtml([f]) + '</div>';
-      me.door = null;
-      okuMap();
+      d.onOk(f);
     }, 1100);
     return;
   }
@@ -3109,21 +3190,18 @@ function okuDoorJudge(ok) {
   var box = $('okuDoorIn').querySelector('.door-q'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
   $('dqHint').innerHTML = 'ちがうようじゃ。<br><b>ヒント：' + d.hints[Math.min(d.tries, d.hints.length) - 1] + '</b>';
   setTimeout(function () {
-    if (R !== me || me.door !== d) return;
+    if (DOOR !== d) return;
     d.busy = false;
     if (d.k === 'wa') { d.sel = []; var bs = $('dqTiles').querySelectorAll('.dq-t'); for (var j = 0; j < bs.length; j++) bs[j].classList.remove('on'); }
     else { d.input = ''; $('dqIn').textContent = '？'; }
   }, 700);
 }
 function okuDoorGiveUp() {
-  if (!R || !R.door) return;
-  var d = R.door;
-  confirmBox('あきらめて すすむ？', 'お札は もらえません。', 'すすむ', 'もう少し考える', function (ok) {
-    if (!ok || !R || R.door !== d) return;
-    R.note = '<img class="note-pic" src="' + img('oku_m3') + '" alt=""><div><div class="note-t">扉は ひらかなかった</div><div class="got-n">答えは ' + d.full + '。<br>つぎは とけるぞ。先へ すすもう</div></div>';
-    R.door = null;
-    okuMap();
-  });
+  var d = DOOR;
+  if (!d || d.busy) return;
+  var go = function () { if (DOOR !== d) return; DOOR = null; d.onSkip(); };
+  if (d.noConfirm) { sKa(); go(); return; }
+  confirmBox('あきらめて すすむ？', 'お札は もらえません。', 'すすむ', 'もう少し考える', function (ok) { if (ok) go(); });
 }
 
 /* 九九名人になって はじめて修行の間に来たとき、1回だけ知らせる */
@@ -3140,6 +3218,331 @@ function okuAnnounce() {
     $('beltUp').classList.add('show');
     sRoll(); petals(50);
   }, 500);
+}
+
+/* ---------- 名人までの冒険（2026-12-04） ----------
+   今のボタン・順番・巻物と帯の取り方は 変えない。その上に 重ねるだけ。
+   一人修行＝前の自分の影・10問全部正解で お札／師範戦＝必殺ゲージ・師範の技（低学年向け）・お札・ときどき謎の扉・勝つと お札
+   百人組手＝金の問題（正解で＋2）・前の自分の影・10連続正解で フィーバー
+   先生が「冒険の要素なし」にしたクラスは、前と まったく同じ（G.bk が false）。
+   ★13 このファイルにも 斜線を2つ並べて書かない */
+var K_WAZA = {
+  irekae: { n: 'ばけばけ入れかえ', s: '札の場所が 入れかわるぞ！' },
+  kaze: { n: '天狗のつむじ風', s: '札が 吹きとばされて ならびが変わる！' },
+  kaminari: { n: '鬼のかみなり', s: '雷が落ちる前に 答えろ！' }
+};
+var K_BOSS_WAZA = { 1: ['irekae'], 2: ['kaze'], 3: ['kaminari'], 4: ['irekae', 'kaminari'] };
+var K_KAMINARI_SEC = 8, K_USE_MAX = 3, K_GOLD_RATE = 0.15, K_FEVER_AT = 10, K_FEVER_SEC = 6;
+
+/* 先生の指定：bouken が false のときだけ切る。前からあるクラス・クラスなし・Web版は「あり」 */
+function boukenOn() { return !(S.cls && S.cls.bouken === false); }
+function kageStore() { if (!P.kage || typeof P.kage !== 'object') P.kage = {}; return P.kage; }
+
+/* start* が beginPlay を呼んだあとに 呼ぶ */
+function kSetup() {
+  if (!G) return;
+  G.bk = boukenOn();
+  G.frozen = 0; G.freezeTo = 0; G.last = 0; G.tokiOn = false;
+  G.gauge = 0; G.shield = false; G.used = 0; G.wz = ''; G.wzAt = -1; G.cancel = false; G.qlim = 0; G.qStart = 0;
+  G.gold = false; G.bonus = 0; G.fever = 0; G.lap = []; G.ghost = null; G.fuda = null; G.kageWin = '';
+  $('pOkuBar').style.display = 'none';
+  $('pRace').style.display = 'none';
+  $('pQbox').classList.remove('gold', 'thunder', 'fever');
+  $('play').classList.remove('fever');
+  if (!G.bk) return;
+  var ks = kageStore();
+  if (G.kind === 'single') {
+    var gh = ks[S.dan + '_' + S.course];
+    if (gh && gh.length === G.qs.length && gh[gh.length - 1] > 0) G.ghost = gh;
+  } else if (G.kind === 'kumite') {
+    var gk = ks['k_' + S.dan];
+    if (gk && gk.length > 0) G.ghost = gk;
+  }
+  if (G.ghost) {
+    $('pRace').style.display = '';
+    $('rcM').src = img('deshi1'); $('rcK').src = img('deshi1');
+    $('rcT').textContent = G.kind === 'kumite' ? '前の自分の影（' + G.ghost.length + '問）' : '前の自分の影（' + Number(G.ghost[G.ghost.length - 1]).toFixed(1) + '秒）';
+    kPaintRace();
+  }
+  if (G.kind === 'boss') {
+    $('pOkuBar').style.display = '';
+    kPaintBar();
+  }
+}
+function kPaintRace() {
+  if (!G || !G.ghost) return;
+  var gh = G.ghost, k = 0, me, ko;
+  for (var i = 0; i < gh.length; i++) if (gh[i] <= G.elapsed) k++;
+  if (G.kind === 'kumite') {
+    var top = Math.max(gh.length, G.correct + G.bonus, 1) * 1.08;
+    ko = k / top; me = (G.correct + G.bonus) / top;
+  } else {
+    ko = k / gh.length; me = Math.min(G.i, gh.length) / gh.length;
+  }
+  $('rcK').style.left = (Math.min(1, ko) * 100) + '%';
+  $('rcM').style.left = (Math.min(1, me) * 100) + '%';
+}
+function kGaugeHtml() {
+  var h = '';
+  for (var i = 0; i < GAUGE_MAX; i++) h += '<i class="' + (i < G.gauge ? 'on' : '') + '"></i>';
+  return h;
+}
+/* 師範戦の帯：必殺ゲージと、もっている お札（1回の勝負で3まいまで使える） */
+function kPaintBar() {
+  if (!G || G.kind !== 'boss' || !G.bk) return;
+  var full = G.gauge >= GAUGE_MAX;
+  $('pHis').classList.toggle('full', full);
+  $('pHisP').innerHTML = kGaugeHtml();
+  $('pHisT').textContent = full ? '必殺！おす' : '必殺';
+  var h = '', left = K_USE_MAX - G.used;
+  if (left > 0) FUDA.forEach(function (f) { var c = fudaCount(f.id); if (c) h += '<button class="fuda use" style="--fc:' + f.c + '" onclick="kUse(\'' + f.id + '\')" title="' + f.n + '">' + f.k + '<em>' + c + '</em></button>'; });
+  $('pBag').innerHTML = h || '<small class="nobag">' + (left > 0 ? '札なし' : '札は あと0まい') + '</small>';
+}
+function hisPress() { if (O) okuHissatsu(); else kHissatsu(); }
+function kFreeze(ms, toki) {
+  if (!G) return;
+  G.freezeTo = Math.max(G.freezeTo, Date.now() + ms);
+  if (toki) G.tokiOn = true;
+}
+/* onTick の はじめに 呼ぶ。止まっている間は 時間を進めない */
+function kTick() {
+  if (!G || !G.bk) return;
+  var now = Date.now(), dt = G.last ? now - G.last : 0;
+  G.last = now;
+  if (now < G.freezeTo) { G.frozen += dt; if (G.qStart) G.qStart += dt; }
+  else if (G.tokiOn) G.tokiOn = false;
+  $('pTimer').classList.toggle('frozen', !!G.tokiOn);
+  if (G.fever && now > G.fever) { G.fever = 0; $('play').classList.remove('fever'); $('pQbox').classList.remove('fever'); }
+}
+function kAfterTick() {
+  if (!G || !G.bk || G.over) return;
+  if (G.ghost) kPaintRace();
+  if (G.qlim && !G.busy && G.qStart) {
+    var e = (Date.now() - G.qStart) / 1000;
+    $('pQtimeI').style.width = Math.max(0, 100 - e / G.qlim * 100) + '%';
+    if (e >= G.qlim) {
+      var q = G.qs[G.i];
+      G.busy = true;
+      $('pChoices').classList.add('lock');
+      var bs = $('pChoices').querySelectorAll('.choice');
+      for (var i = 0; i < bs.length; i++) if (bs[i].getAttribute('data-v') === qCorrectVal(q)) bs[i].classList.add('hint');
+      okuCut('ゴロゴロ ピシャーン！', '雷が 落ちた', '', 'thunder');
+      judge(false, q);
+    }
+  }
+}
+/* i 問目に 師範が使う技（4問ごと）。1問前に「かまえ」を見せる */
+function kWazaAt(i) {
+  if (!G || !G.bk || G.kind !== 'boss') return '';
+  if (i % 4 !== 3) return '';
+  var list = K_BOSS_WAZA[G.boss.id] || ['irekae'];
+  return list[Math.floor(i / 4) % list.length];
+}
+/* nextQ の はじめに 呼ぶ。技の名前を見せる間は 問題を出さない（true を返す） */
+function kBeforeQ() {
+  if (!G || !G.bk) return false;
+  if (G.kind === 'boss') {
+    var kamae = !!kWazaAt(G.i + 1) && !G.cancel;
+    $('pBossImg').classList.toggle('kamae', kamae);
+    $('pBossName').innerHTML = G.boss.name + (kamae ? '<span class="kamae-t">技の かまえ！</span>' : '');
+    if (G.wzAt === G.i) return false;
+    var w = kWazaAt(G.i);
+    if (w && G.cancel) { w = ''; G.cancel = false; }
+    G.wz = w; G.wzAt = G.i;
+    if (!w) return false;
+    var me = G;
+    G.busy = true;
+    $('pChoices').classList.add('lock');
+    kFreeze(950);
+    okuCut(K_WAZA[w].n, K_WAZA[w].s, 'boss' + G.boss.id, 'waza');
+    sHit();
+    setTimeout(function () { if (G !== me || me.over) return; nextQ(); }, 950);
+    return true;
+  }
+  return false;
+}
+/* nextQ で 札を出したあとに 呼ぶ */
+function kAfterQ(q) {
+  if (!G || !G.bk) return;
+  var qb = $('pQbox');
+  G.qlim = 0;
+  qb.classList.remove('gold', 'thunder');
+  $('pQtime').style.display = 'none';
+  if (G.kind === 'kumite') {
+    G.gold = G.i >= 2 && Math.random() < K_GOLD_RATE;
+    if (G.gold) { qb.classList.add('gold'); $('pLabel').textContent = '金の問題！ 正解で ＋2'; sKa(); }
+  }
+  if (G.kind !== 'boss' || !G.wz || G.wzAt !== G.i) return;
+  var me = G, at = G.i;
+  if (G.wz === 'kaminari') {
+    G.qlim = K_KAMINARI_SEC; G.qStart = Date.now();
+    qb.classList.add('thunder');
+    $('pQtime').style.display = '';
+    $('pQtimeI').style.width = '100%';
+    $('pLabel').textContent = '雷が落ちる前に！ ' + qLabel(q);
+  } else {
+    var box = $('pChoices');
+    if (G.wz === 'kaze') { var bs0 = box.querySelectorAll('.choice'); for (var j = 0; j < bs0.length; j++) { bs0[j].classList.add('blown'); bs0[j].style.animationDelay = (j * 30) + 'ms'; } }
+    setTimeout(function () {
+      if (G !== me || me.over || me.i !== at || me.busy) return;
+      var bs = [].slice.call(box.querySelectorAll('.choice'));
+      shuffle(bs).forEach(function (b) { b.classList.remove('blown'); b.classList.add('swap'); box.appendChild(b); });
+      sKa();
+    }, G.wz === 'kaze' ? 700 : 1000);
+  }
+}
+/* judge の中で 呼ぶ（正解・まちがいのあと） */
+function kJudge(ok) {
+  if (!G || !G.bk) return;
+  if (G.kind === 'single' && ok) G.lap.push(Math.round(((Date.now() - G.start - G.frozen) / 1000) * 10) / 10);
+  if (G.kind === 'kumite') {
+    if (ok) {
+      var t = Math.round(((Date.now() - G.start) / 1000) * 10) / 10;
+      G.lap.push(t);
+      if (G.gold) {
+        G.bonus++; G.lap.push(t);
+        var r = $('pQbox').getBoundingClientRect(), d = document.createElement('div');
+        d.className = 'dmg big gold'; d.textContent = '＋2';
+        d.style.left = (r.left + r.width / 2 - 30) + 'px'; d.style.top = (r.top - 10) + 'px';
+        document.body.appendChild(d); setTimeout(function () { d.remove(); }, 900);
+        sFan();
+      }
+      if (G.combo > 0 && G.combo % K_FEVER_AT === 0) {
+        G.fever = Date.now() + K_FEVER_SEC * 1000;
+        $('play').classList.add('fever'); $('pQbox').classList.add('fever');
+        okuCut('フィーバー！', G.combo + '連続 正解！ 気合いが 入った！', 'deshi4', 'hissatsu');
+        petals(30);
+      }
+      paintProg();
+    }
+    G.gold = false;
+    $('pQbox').classList.remove('gold');
+  }
+  if (G.kind === 'boss') {
+    if (ok) {
+      var was = G.gauge;
+      G.gauge = Math.min(GAUGE_MAX, G.gauge + 1);
+      if (was < GAUGE_MAX && G.gauge >= GAUGE_MAX) { sFan(); setTimeout(function () { if (G && !G.over) setSensei(3, '必殺ゲージが たまった！<b>「必殺」</b>を おすと 大ダメージじゃ'); }, 10); }
+    } else G.gauge = Math.max(0, G.gauge - 2);
+    G.qlim = 0;
+    $('pQtime').style.display = 'none';
+    $('pQbox').classList.remove('thunder');
+    kPaintBar();
+  }
+}
+/* 百人組手の点：正解の数＋金の問題のおまけ */
+function kScore() { return G.correct + (G.bonus || 0); }
+
+/* 師範に ダメージ（必殺・いかずちの札） */
+function kDamage(dmg, label) {
+  G.hp = Math.max(0, G.hp - dmg);
+  sHit();
+  var im = $('pBossImg'); im.classList.remove('hit'); void im.offsetWidth; im.classList.add('hit');
+  var r = $('pBoss').getBoundingClientRect(), d = document.createElement('div');
+  d.className = 'dmg' + (dmg >= 3 ? ' big' : ''); d.textContent = label + dmg;
+  d.style.left = (r.left + r.width / 2 - 30) + 'px'; d.style.top = (r.top + 30) + 'px';
+  document.body.appendChild(d); setTimeout(function () { d.remove(); }, 900);
+  paintBoss(); paintProg();
+  if (G.hp <= 0) { var me = G; G.over = true; im.classList.add('down'); setTimeout(function () { if (G !== me) return; me.over = false; endGame(true); }, 900); }
+}
+function kHissatsu() {
+  if (!G || G.kind !== 'boss' || !G.bk || G.over) return;
+  if (G.gauge < GAUGE_MAX) { sKa(); toast('正解を つづけると たまるぞ（あと ' + (GAUGE_MAX - G.gauge) + '）'); return; }
+  if (G.busy || !G.start) return;
+  G.gauge = 0;
+  var broke = !!kWazaAt(G.i + 1) && !G.cancel;
+  if (broke) { G.cancel = true; $('pBossImg').classList.remove('kamae'); $('pBossName').textContent = G.boss.name; }
+  okuCut('必殺 九九一閃！', broke ? '師範の技を うちやぶった！' : '', 'deshi4', 'hissatsu');
+  sRoll(); petals(16);
+  kFreeze(700);
+  kPaintBar();
+  kDamage(3, '必殺！');
+}
+/* お札を使う（使うと なくなる・1回の勝負で3まいまで） */
+function kUse(id) {
+  if (!G || G.kind !== 'boss' || !G.bk || G.over || G.busy || !G.start) return;
+  if (G.used >= K_USE_MAX) { sKa(); toast('1回の勝負で 使えるのは ' + K_USE_MAX + 'まいまでじゃ'); return; }
+  if (!fudaCount(id)) return;
+  var q = G.qs[G.i], me = G;
+  if (id === 'iyashi' && G.hearts >= 3) { sKa(); toast('ハートは 満タンじゃ'); return; }
+  if (id === 'mamori' && G.shield) { sKa(); toast('まもりは もう はってある'); return; }
+  var p = okuProf();
+  p.fuda[id] = Math.max(0, fudaCount(id) - 1);
+  G.used++;
+  saveProf();
+  var f = fudaOf(id);
+  okuCut(f.n, f.d, '', 'fudacut');
+  sFan();
+  if (id === 'toki') kFreeze(10000, true);
+  else if (id === 'tobi') {
+    G.busy = true;
+    $('pChoices').classList.add('lock');
+    kFreeze(500);
+    setTimeout(function () { if (G !== me || me.over) return; me.i++; nextQ(); }, 500);
+  } else if (id === 'shibo') {
+    var wrong = [], bs = $('pChoices').querySelectorAll('.choice');
+    for (var i = 0; i < bs.length; i++) if (bs[i].getAttribute('data-v') !== qCorrectVal(q) && !bs[i].classList.contains('gone')) wrong.push(bs[i]);
+    shuffle(wrong).slice(0, Math.ceil(wrong.length * 0.6)).forEach(function (b) { b.classList.add('gone'); });
+  } else if (id === 'iyashi') G.hearts = Math.min(3, G.hearts + 1);
+  else if (id === 'mamori') G.shield = true;
+  else if (id === 'ikazuchi') kDamage(2, '雷！');
+  paintBoss(); kPaintBar();
+}
+/* bossAttack の はじめに 呼ぶ。まもりの札が はってあれば ふせぐ（true） */
+function kGuard() {
+  if (!G || !G.bk || !G.shield) return false;
+  G.shield = false;
+  okuCut('まもりの札', 'まちがいを 1回 ふせいだ！', '', 'fudacut');
+  paintBoss();
+  return true;
+}
+/* endGame で 記録を書いたあとに 呼ぶ */
+function kEnd(r) {
+  if (!G || !G.bk) return;
+  var ks = kageStore();
+  if (G.kind === 'single' && r.pass) {
+    var key = S.dan + '_' + S.course, gt = G.ghost ? G.ghost[G.ghost.length - 1] : 0;
+    if (gt) r.kage = r.time < gt ? 'win' : 'lose';
+    if (!gt || r.time < gt) { var lap = G.lap.slice(0, G.qs.length); if (lap.length === G.qs.length) { lap[lap.length - 1] = r.time; ks[key] = lap; } }
+    r.fuda = okuGain();
+  }
+  if (G.kind === 'kumite') {
+    var gk = ks['k_' + S.dan];
+    if (gk && gk.length) r.kage = kScore() > gk.length ? 'win' : 'lose';
+    if (!gk || kScore() > gk.length) ks['k_' + S.dan] = G.lap.slice();
+    if (G.bonus) r.bonus = G.bonus;
+  }
+  if (G.kind === 'boss' && r.pass) r.fuda = okuGain();
+  $('play').classList.remove('fever');
+  $('pBossImg').classList.remove('kamae');
+  $('pQbox').classList.remove('gold', 'thunder', 'fever');
+  saveProf();
+}
+function kResultHtml(r) {
+  var h = '';
+  if (r.kage === 'win') h += '<div class="r-new">前の自分の影に 勝った！</div>';
+  if (r.bonus) h += '<div class="r-sub">金の問題で ＋' + r.bonus + '</div>';
+  if (r.fuda) h += '<div class="r-get r-fuda">' + fudaChip(r.fuda.id, 'pop') + ' ' + r.fuda.n + ' を手に入れた！<small>' + r.fuda.d + '（師範戦と 奥の院で 使える）</small></div>';
+  return h;
+}
+
+/* 師範戦の前に ときどき 謎の扉（九九の範囲・とばしてよい） */
+var K_DOOR_RATE = 0.35;
+function kBossGate() {
+  if (!boukenOn() || Math.random() >= K_DOOR_RATE) { startBoss(); return; }
+  stopAll();
+  G = null;
+  var d = okuDoorMake(1);
+  d.bg = 'bg_boss';
+  d.skip = 'とばして 師範へ ▶';
+  d.noConfirm = true;
+  d.note = '師範の前に 謎の扉が あらわれた！ といたら お札。とばしても よいぞ';
+  d.onOk = function (f) {
+    if (f) okuCut('謎を といた！', f.n + ' を手に入れた', '', 'fudacut'); else toast('お札は もう いっぱいじゃ');
+    setTimeout(function () { if ($('okuDoor').classList.contains('active')) startBoss(); }, 1300);
+  };
+  d.onSkip = function () { startBoss(); };
+  doorShow(d);
 }
 
 /* ---------- 数字キーの箱（クラスコード・合言葉。★15） ---------- */
@@ -3307,7 +3710,7 @@ function startCreate() {
         onOk: function (v2, retry2, done2) {
           if (v1 !== v2) { retry2('1回目とちがいます。もう一度どうぞ'); return; }
           done2();
-          S.teacher = { code: null, pass: v1, settings: { name: '', mode: 'only', dans: [], courses: [], kinds: [], oku: 10, okuFree: false } };
+          S.teacher = { code: null, pass: v1, settings: { name: '', mode: 'only', dans: [], courses: [], kinds: [], oku: 10, okuFree: false, bouken: true } };
           paintSettings(true);
         }
       });
@@ -3358,6 +3761,8 @@ function paintSettings(isNew) {
   h += '</div></div><div class="t-sec"><h4>修行の種類</h4><div class="t-check wide">';
   Object.keys(KIND_NAMES).forEach(function (k) { h += chk('kinds', k, KIND_NAMES[k], s.kinds.indexOf(k) >= 0); });
   h += '</div></div>';
+  h += '<div class="t-sec"><h4>冒険の要素</h4><label class="t-opt"><input type="checkbox" id="tBouken"' + (s.bouken === false ? '' : ' checked') + '>使う（師範の技・必殺ゲージ・お札・謎の扉・前の自分の影・百人組手の金の問題）</label>';
+  h += '<div class="t-note">外すと、前と同じ 九九だけの修行になります。巻物・帯の取り方は どちらでも同じです。</div></div>';
   var ov = (s.oku === undefined || s.oku === null) ? 10 : Number(s.oku);
   h += '<div class="t-sec"><h4>奥の院（九九名人になった子が進む、名人の上の段）</h4><select class="t-name" id="tOku">';
   h += '<option value="10"' + (ov >= 10 ? ' selected' : '') + '>開く（十段まで）</option>';
@@ -3381,7 +3786,7 @@ function paintSettings(isNew) {
   if (!isNew) paintStats(t.stats, t.misses, 'このクラス');
 }
 function readSettings() {
-  var s = { name: $('tName').value.trim().slice(0, 30), mode: 'only', dans: [], courses: [], kinds: [], oku: $('tOku') ? Number($('tOku').value) : 10, okuFree: !!($('tOkuFree') && $('tOkuFree').checked) };
+  var s = { name: $('tName').value.trim().slice(0, 30), mode: 'only', dans: [], courses: [], kinds: [], oku: $('tOku') ? Number($('tOku').value) : 10, okuFree: !!($('tOkuFree') && $('tOkuFree').checked), bouken: !($('tBouken') && !$('tBouken').checked) };
   var m = document.querySelector('input[name=tMode]:checked');
   if (m) s.mode = m.value;
   var cs = $('teacherIn').querySelectorAll('input[type=checkbox][data-g]');
